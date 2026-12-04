@@ -163,6 +163,24 @@ details[open]>summary::before{transform:rotate(45deg)}
 .emptybig{display:grid;gap:14px;justify-items:start;padding:24px}
 .emptybig h2{font-size:22px}
 
+/* deep focus overlay */
+.deepon #toast{bottom:auto;top:calc(18px + env(safe-area-inset-top));transform:translate(-50%,-16px)}.deepon #toast.show{transform:translate(-50%,0)}
+#deep{position:fixed;inset:0;z-index:55;background:#000;color:#8a8f98;display:grid;place-items:center;user-select:none;-webkit-user-select:none;touch-action:manipulation;color-scheme:only dark}
+#deep[hidden]{display:none!important}
+.dp-c{display:grid;justify-items:center;gap:10px;text-align:center;padding:24px;transition:opacity .4s}
+.dp-lbl{font-size:16px;color:#5d626b;max-width:80vw}
+.dp-t{font-size:clamp(64px,20vw,120px);font-weight:300;font-variant-numeric:tabular-nums;letter-spacing:-.02em;line-height:1;color:#7d828b}
+.dp-s{font-size:14px;color:#4a4e55}
+.dp-ui{position:absolute;left:0;right:0;bottom:0;padding:20px 20px calc(28px + env(safe-area-inset-bottom));display:grid;gap:14px;justify-items:center;opacity:0;pointer-events:none;transition:opacity .25s}
+#deep.ui .dp-ui{opacity:1;pointer-events:auto}
+.dp-park{display:flex;gap:8px;width:min(100%,460px)}
+.dp-park input{flex:1;background:#111;border:1px solid #222;color:#c9cdd3;border-radius:12px;padding:12px 14px;font-size:16px}
+.dp-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.dp-b{position:relative;overflow:hidden;min-height:46px;padding:0 18px;border-radius:999px;border:1px solid #2a2d33;background:#111;color:#c9cdd3;font-size:15px;font-weight:600}
+.dp-hold i{position:absolute;inset:0;pointer-events:none;background:#2b3a66;transform-origin:left;transform:scaleX(0);z-index:-1}
+.dp-hold{z-index:0}
+.dp-hold.go i{transform:scaleX(1);transition:transform 1.2s linear}
+.dp-hint{font-size:13px;color:#4a4e55}
 /* focus */
 .focus{display:grid;justify-items:center;gap:14px;text-align:center}
 .ringw{position:relative;width:min(76vw,330px);aspect-ratio:1}
@@ -188,6 +206,7 @@ details[open]>summary::before{transform:rotate(45deg)}
 .sess:last-child{border-bottom:0}
 .sess time{color:var(--mute);font-variant-numeric:tabular-nums;white-space:nowrap}
 .sess span{flex:1;overflow-wrap:anywhere}
+.sess span.small{flex:none;align-self:center}
 .fset{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:10px 0}
 @media(max-width:520px){.fset{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .fset label,.fld{display:grid;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
@@ -292,6 +311,14 @@ body.locked>nav,body.locked>main,body.locked>#toast{visibility:hidden}
   <p class="err" id="lockErr" role="alert"></p>
   <button type="button" class="btn ghost sm" data-a="forgot">Forgot passcode?</button>
 </form></div>
+<div id="deep" hidden role="dialog" aria-label="Deep focus">
+ <div class="dp-c"><div class="dp-lbl" id="dpLbl"></div><div class="dp-t" id="dpT" role="timer"></div><div class="dp-s" id="dpS"></div></div>
+ <div class="dp-ui" id="dpUi">
+  <form id="parkForm" class="dp-park" autocomplete="off"><input id="parkIn" maxlength="120" placeholder="Stray thought? Park it" aria-label="Park a thought"><button class="dp-b">Park</button></form>
+  <div class="dp-row"><button type="button" class="dp-b dp-hold" data-hold="pause"><i></i>Hold to pause</button><button type="button" class="dp-b dp-hold" data-hold="exit"><i></i>Hold to leave</button></div>
+  <p class="dp-hint">Tap anywhere to hide</p>
+ </div>
+</div>
 <dialog id="dlg"><form id="dlgForm" method="dialog"></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 
@@ -347,7 +374,7 @@ const MODE={work:{n:'Focus',c:'var(--acc)'},short:{n:'Short break',c:'#1f9e8f'},
 /* ---------- data ---------- */
 const STORE='keel:data',TSTORE='keel:timer',VSTORE='keel:view';
 const blank=()=>({v:1,habits:[],journal:{},counters:[],todos:[],sessions:[],deleted:{},
- focus:{work:25,short:5,long:15,every:4,sound:true,auto:false,awake:true},theme:'system',lastExport:0});
+ focus:{work:25,short:5,long:15,every:4,sound:true,auto:false,awake:true,deep:true,secs:false},theme:'system',lastExport:0});
 const okId=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x)?x:uid();
 const okKey=k=>/^\d{4}-\d\d-\d\d$/.test(k);
 const okCol=c=>/^#[0-9a-f]{3,8}$/i.test(c)?c:COLORS[0];
@@ -434,6 +461,17 @@ const dur=m=>clamp(+S.focus[m]||1,1,240)*6e4;
 const PRESETS={work:[25,45,60,90],short:[5,10,15],long:[15,20,30]},LIM={work:[1,240],short:[1,60],long:[1,120],every:[1,12]};
 function lenRow(){const m=T.mode,v=+S.focus[m],ps=PRESETS[m],custom=!ps.includes(v);
  return `<div class="lenrow" id="lenRow" ${T.running?'hidden':''}><span class="small mute">${m==='work'?'Focus length':'Break length'}</span><div class="chips" role="group" aria-label="${MODE[m].n} length">${ps.map(n=>`<button class="chip ${v===n?'on':''}" data-a="tlen" data-n="${n}" aria-pressed="${v===n}">${n} min</button>`).join('')}<button class="chip ${custom?'on':''}" data-a="tlenc" aria-pressed="${custom}">${custom?v+' min':'Custom'}</button></div></div>`}
+/* deep focus: a black, low-stimulation screen while a focus round runs */
+const deepEl=()=>$('#deep');let dpUiT=0,holdT=0;
+const deepOn=()=>T.running&&T.mode==='work'&&T.deep&&!locked;
+function syncDeep(){const d=deepEl();if(!d)return;const on=deepOn();
+ if(on&&d.hidden){d.hidden=false;document.documentElement.classList.add('deepon');d.classList.remove('ui');document.documentElement.style.overflow='hidden';try{const m=$('meta[name=theme-color]');if(m)m.content='#000'}catch(e){}}
+ else if(!on&&!d.hidden){d.hidden=true;document.documentElement.classList.remove('deepon');document.documentElement.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}catch(e){}applyTheme()}
+ if(on){const l=tLeft(),mins=Math.ceil(l/6e4);$('#dpT').textContent=S.focus.secs?mmss(l):mins+(mins===1?' min':' min');
+  $('#dpS').textContent=S.focus.secs?'':'left';$('#dpLbl').textContent=T.label||''}}
+function enterDeep(){if(!S.focus.deep||T.mode!=='work')return;T.deep=true;saveT();syncDeep();
+ try{const d=document.documentElement;if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen({navigationUI:'hide'}).catch(()=>{})}catch(e){}}
+function deepUi(show){const d=deepEl();clearTimeout(dpUiT);d.classList.toggle('ui',show);if(show)dpUiT=setTimeout(()=>{if(d.querySelector('.dp-hold.go')||document.activeElement===$('#parkIn'))return deepUi(true);d.classList.remove('ui')},6000)}
 function setLen(n){const m=T.mode;S.focus[m]=clamp(Math.round(n),...LIM[m]);save();T.running=false;T.left=dur(m);T.total=0;T.endAt=0;saveT();render();toast(`${MODE[m].n}: ${S.focus[m]} min`)}
 let T=null;try{T=JSON.parse(localStorage.getItem(TSTORE))}catch(e){}
 if(!T||!MODE[T.mode])T={mode:'work',running:false,endAt:0,left:dur('work'),round:0,label:''};
@@ -450,17 +488,18 @@ function tStart(){unlockAudio();
  if('Notification' in window&&Notification.permission==='default'&&!S.askedNotif){S.askedNotif=1;save();try{Notification.requestPermission()}catch(e){}}
  const l=$('#tLabel');if(l)T.label=l.value;
  if(T.left<=0)T.left=dur(T.mode);
- T.total=T.total&&T.left<T.total?T.total:T.left;T.endAt=now()+T.left;T.running=true;saveT();wake(true);updTimer()}
-function tPause(){T.left=Math.max(0,T.endAt-now());T.running=false;saveT();wake(false);updTimer()}
-function tReset(){T.running=false;T.left=dur(T.mode);T.total=0;saveT();wake(false);updTimer()}
-function tMode(m){T.mode=m;T.running=false;T.left=dur(m);T.total=0;saveT();wake(false);render()}
+ const fresh=!(T.total&&T.left<T.total);if(fresh){T.pickups=0;T.parked=0}
+ T.total=fresh?T.left:T.total;T.endAt=now()+T.left;T.running=true;saveT();wake(true);if(T.mode==='work')enterDeep();updTimer()}
+function tPause(){T.left=Math.max(0,T.endAt-now());T.running=false;T.deep=false;saveT();wake(false);updTimer()}
+function tReset(){T.running=false;T.deep=false;T.pickups=0;T.parked=0;T.left=dur(T.mode);T.total=0;saveT();wake(false);updTimer()}
+function tMode(m){T.mode=m;T.running=false;T.deep=false;T.left=dur(m);T.total=0;saveT();wake(false);render()}
 function tSkip(){const next=T.mode==='work'?((T.round+1)%S.focus.every===0?'long':'short'):'work';if(T.mode==='work')T.round++;tMode(next)}
 function tComplete(){
  const was=T.mode,at=T.endAt||now(),late=now()-at>8000||!!T.alerted;T.alerted=false;
- if(was==='work'){S.sessions.push({id:uid(),at,mins:Math.max(1,Math.round((T.total||dur('work'))/6e4)),label:(T.label||'').trim(),u:at});T.round++;save()}
+ if(was==='work'){S.sessions.push({id:uid(),at,mins:Math.max(1,Math.round((T.total||dur('work'))/6e4)),label:(T.label||'').trim(),pick:T.pickups||0,u:at});T.round++;save()}
  const next=was==='work'?(T.round%S.focus.every===0?'long':'short'):'work';
- T.mode=next;T.left=dur(next);T.total=0;T.running=false;T.endAt=0;saveT();wake(false);
- const msg=was==='work'?`Focus session done${late?' at '+fmtTime(at):''}. Time for a ${MODE[next].n.toLowerCase()}.`:'Break over. Ready to focus?';
+ const pk=T.pickups||0;T.mode=next;T.left=dur(next);T.total=0;T.running=false;T.endAt=0;T.deep=false;T.pickups=0;saveT();wake(false);syncDeep();
+ const msg=was==='work'?`Focus session done${late?' at '+fmtTime(at):''}${pk===0?' with zero phone checks. Nice.':pk===1?', 1 phone check.':', '+pk+' phone checks.'} Time for a ${MODE[next].n.toLowerCase()}.`:'Break over. Ready to focus?';
  if(!late){if(S.focus.sound)chime();try{if(navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate([220,120,220])}catch(e){}
   if(document.hidden&&'Notification' in window&&Notification.permission==='granted'&&navigator.serviceWorker)
    navigator.serviceWorker.ready.then(r=>r.showNotification('Keel',{body:msg,tag:'keel-timer',renotify:true,icon:'icon-192.png',badge:'icon-192.png'})).catch(()=>{});
@@ -473,10 +512,11 @@ function updTimer(){
  const l=tLeft(),tot=T.total||dur(T.mode),p=1-l/tot;
  const big=$('#tLeft');if(big){big.textContent=mmss(l);
   const c=$('#prog');if(c){const C=2*Math.PI*96;c.style.strokeDasharray=C;c.style.strokeDashoffset=C*(1-clamp(p,0,1))}
-  const lr=$('#lenRow');if(lr)lr.hidden=T.running;const g=$('#tGo'),st=T.running?'run':'stop';if(g&&g.dataset.s!==st){g.dataset.s=st;g.innerHTML=T.running?I.pause:I.play;g.setAttribute('aria-label',T.running?'Pause':'Start')}
+  const lr=$('#lenRow');if(lr)lr.hidden=T.running;const db=$('#dpBack');if(db)db.hidden=!(T.running&&T.mode==='work'&&S.focus.deep&&!T.deep);const g=$('#tGo'),st=T.running?'run':'stop';if(g&&g.dataset.s!==st){g.dataset.s=st;g.innerHTML=T.running?I.pause:I.play;g.setAttribute('aria-label',T.running?'Pause':'Start')}
   const sub=$('#tSub');if(sub)sub.textContent=T.mode==='work'?`Round ${T.round%S.focus.every+1} of ${S.focus.every}`:MODE[T.mode].n}
  const q=$('#qT');if(q)q.textContent=mmss(l);
  document.title=T.running?`${mmss(l)} · ${MODE[T.mode].n}`:'Keel';
+ syncDeep();
 }
 const focusMins=k=>S.sessions.filter(s=>key(new Date(s.at))===k).reduce((a,s)=>a+s.mins,0);
 
@@ -583,18 +623,21 @@ function vFocus(){
   <input type="text" id="tLabel" class="lbl" placeholder="What are you focusing on?" maxlength="80" value="${esc(T.label)}" aria-label="Focus label">
   ${lenRow()}
   <div class="ctl"><button class="ibtn" data-a="treset" aria-label="Reset timer">${I.reset}</button><button class="go" id="tGo" data-a="ttoggle"></button><button class="ibtn" data-a="tskip" aria-label="Skip to next">${I.skip}</button></div>
+  <button class="chip" id="dpBack" data-a="deepin" hidden>Back to deep focus</button>
   <p class="small mute">Space bar starts and pauses on a keyboard. Keep Keel open for an on-time alarm; if your phone puts it to sleep, the session is still logged when you come back.</p>
  </section>
  <div class="stack-g"><section class="card"><div class="ch"><h2>Last 7 days</h2><span class="mute small">${week} min this week · ${all<60?all+' min':(all/60).toFixed(1)+' h'} total</span></div>
   <div class="bars">${days.map((d,i)=>`<div class="bar ${key(d)===tk?'t':''}"><u><em>${mins[i]||''}</em><i style="height:calc((100% - 22px) * ${(mins[i]/mx).toFixed(3)})"></i></u>${WD[d.getDay()]}</div>`).join('')}</div></section>
  <section class="card"><div class="ch"><h2>Today's sessions</h2><span class="mute small">${focusMins(tk)} min</span></div>
-  ${todayS.length?todayS.map(s=>`<div class="sess"><time>${fmtTime(s.at)}</time><span>${esc(s.label)||'<span class="mute">Untitled</span>'}</span><b class="num-t">${s.mins} min</b></div>`).join(''):'<p class="empty">Finished focus sessions show up here.</p>'}</section>
+  ${todayS.length?todayS.map(s=>`<div class="sess"><time>${fmtTime(s.at)}</time><span>${esc(s.label)||'<span class="mute">Untitled</span>'}</span>${s.pick!=null?`<span class="mute small">${s.pick===0?'0 checks':s.pick+(s.pick===1?' check':' checks')}</span>`:''}<b class="num-t">${s.mins} min</b></div>`).join(''):'<p class="empty">Finished focus sessions show up here.</p>'}</section>
  <section class="card"><details data-id="fset" ${openDetails.has('fset')?'open':''}><summary>Timer settings</summary>
   <div class="fset"><label>Focus (min)<input type="number" min="1" max="240" data-f="work" value="${f.work}" inputmode="numeric"></label><label>Short break<input type="number" min="1" max="60" data-f="short" value="${f.short}" inputmode="numeric"></label>
   <label>Long break<input type="number" min="1" max="120" data-f="long" value="${f.long}" inputmode="numeric"></label><label>Long break every<input type="number" min="1" max="12" data-f="every" value="${f.every}" inputmode="numeric"></label></div>
   <label class="tog"><input type="checkbox" data-f="sound" ${f.sound?'checked':''}>Play a chime when time is up</label>
   <label class="tog"><input type="checkbox" data-f="auto" ${f.auto?'checked':''}>Start the next round automatically</label>
   <label class="tog"><input type="checkbox" data-f="awake" ${f.awake?'checked':''}>Keep the screen on while the timer runs</label>
+  <label class="tog"><input type="checkbox" data-f="deep" ${f.deep?'checked':''}>Deep focus screen: go black during focus rounds</label>
+  <label class="tog"><input type="checkbox" data-f="secs" ${f.secs?'checked':''}>Show seconds on the deep focus screen</label>
  </details></section></div></div>`;
 }
 
@@ -826,6 +869,7 @@ const A={
  tgo:()=>{tStart();if(cur==='today')render()},tpause:()=>{tPause();if(cur==='today')render()},
  ttoggle:()=>T.running?tPause():tStart(),treset:()=>tReset(),
  tlen:async b=>{const n=+b.dataset.n;if(n===+S.focus[T.mode]&&!T.total)return;if(T.total&&T.left<T.total&&!await confirmBox('Change the length?','This restarts the paused countdown at the new length.','Change',false))return;setLen(n)},
+ deepin:()=>enterDeep(),
  tlenc:()=>{const m=T.mode,[lo,hi]=LIM[m];openDlg(`<h2>${MODE[m].n} length</h2><label class="fld"><span>Minutes (${lo}–${hi})</span><input type="number" name="n" id="lenIn" min="${lo}" max="${hi}" step="1" value="${S.focus[m]}" inputmode="numeric" required></label>
   <p class="err" id="dErr"></p><div class="row end"><button type="button" class="btn ghost" data-a="close">Cancel</button><button class="btn pri">Set</button></div>`,
   fd=>{const n=Math.round(+fd.get('n'));if(!Number.isFinite(n)||n<lo||n>hi){$('#dErr').textContent=`Enter a number from ${lo} to ${hi}.`;return}closeDlg();setLen(n)});setTimeout(()=>{const i=$('#lenIn');i&&(i.focus(),i.select())},50)},tskip:()=>tSkip(),tmode:async b=>{const m=b.dataset.m;if(m===T.mode)return;if(T.running&&!await confirmBox('Stop the running timer?','Switching mode resets the current countdown.','Switch',false))return;tMode(m)},
@@ -854,6 +898,7 @@ const A={
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b,e)}});
 document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
  if(f.id==='todoForm'){const t=(new FormData(f).get('t')||'').trim();if(!t)return;S.todos.push({id:uid(),text:t,done:false,doneAt:0,u:now(),date:tDay<key()?key():tDay});save();render();$('#todoForm input')?.focus()}
+ else if(f.id==='parkForm'){const i=$('#parkIn'),t=i.value.trim();if(!t)return;S.todos.push({id:uid(),text:t,done:false,doneAt:0,u:now(),date:key()});T.parked=(T.parked||0)+1;saveT();save();i.value='';i.blur();i.placeholder='Parked in today’s tasks. Back to it.';deepUi(true);setTimeout(()=>{i.placeholder='Stray thought? Park it'},2500)}
  else if(f.id==='lockForm'){const v=$('#lockIn').value;if(v)unlock(v)}
  else if(f.id==='dlgForm'&&onSubmit)onSubmit(new FormData(f),f)});
 let jTimer;
@@ -898,10 +943,20 @@ function tick(){if(locked){if(T.running&&now()>=T.endAt&&!T.alerted)lockedAlert(
  if(key()!==lastDay){lastDay=key();tidyTodos();if(tDay<lastDay)tDay=lastDay;if(curJ<lastDay&&cur!=='journal')curJ=lastDay;render();return}
  updTimer();if(cur==='since'||cur==='today')updCounters()}
 setInterval(tick,500);
+{const d=$('#deep');
+ d.addEventListener('click',e=>{if(e.target.closest('.dp-park,.dp-hold'))return;deepUi(!d.classList.contains('ui'))});
+ const cancel=()=>{clearTimeout(holdT);$$('.dp-hold.go').forEach(b=>b.classList.remove('go'))};
+ d.addEventListener('pointerdown',e=>{const b=e.target.closest('.dp-hold');if(!b)return;e.preventDefault();cancel();try{b.setPointerCapture(e.pointerId)}catch(_){}b.classList.add('go');deepUi(true);
+  holdT=setTimeout(()=>{b.classList.remove('go');if(b.dataset.hold==='pause'){tPause();render()}else{T.deep=false;saveT();syncDeep();render()}},1200)});
+ ['pointerup','pointercancel','lostpointercapture'].forEach(ev=>d.addEventListener(ev,e=>{if(e.target.closest&&e.target.closest('.dp-hold'))cancel()},true));
+ d.addEventListener('contextmenu',e=>e.preventDefault());
+ $('#parkIn').addEventListener('focus',()=>clearTimeout(dpUiT));
+ document.addEventListener('fullscreenchange',()=>{})}
 function flushJournal(){const ta=$('#jText');if(!ta||locked)return;clearTimeout(jTimer);if(ta.value!==((S.journal[curJ]||{}).text||''))setEntry(curJ,{text:ta.value})}
 document.addEventListener('visibilitychange',()=>{
  if(document.visibilityState==='hidden'){flushJournal();saveNow();hiddenAt=now();if(LK&&lockDelay===0)lockApp()}
- else{if(LK&&!locked&&hiddenAt&&now()-hiddenAt>=lockDelay*6e4){lockApp();return}hiddenAt=0;tick();if(T.running&&!locked)wake(true)}});
+ else{if(hiddenAt&&T.running&&T.mode==='work'&&now()-hiddenAt>3000&&now()<T.endAt){T.pickups=(T.pickups||0)+1;saveT()}
+  if(LK&&!locked&&hiddenAt&&now()-hiddenAt>=lockDelay*6e4){lockApp();return}hiddenAt=0;tick();if(T.running&&!locked)wake(true)}});
 addEventListener('pagehide',flushJournal);
 
 function applyTheme(){const r=document.documentElement;let th=S.theme;try{if(locked)th=localStorage.getItem('keel:theme')||'system';else localStorage.setItem('keel:theme',th)}catch(e){}
