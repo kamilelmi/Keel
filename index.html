@@ -79,7 +79,7 @@ main{padding:calc(10px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-
 .chip{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:14px;font-weight:600}
 .chip svg{width:16px;height:16px}
 .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-input[type=text],input[type=password],input[type=search],input[type=number],input[type=date],input[type=datetime-local],textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:16px}
+input:not([type]),input[type=text],input[type=password],input[type=search],input[type=number],input[type=date],input[type=datetime-local],textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card2);font-size:16px}
 textarea{min-height:240px;resize:vertical;line-height:1.65;display:block}
 input:focus,textarea:focus,select:focus{outline:2px solid var(--acc);outline-offset:-1px;border-color:transparent}
 .empty{color:var(--mute);padding:14px 0;font-size:15px}
@@ -213,26 +213,118 @@ details[open]>summary::before{transform:rotate(45deg)}
 .tog{display:flex;align-items:center;gap:12px;min-height:44px;font-size:15px;font-weight:500;color:var(--ink)}
 .tog input{width:20px;height:20px;accent-color:var(--acc)}
 
+/* word of the day + speak */
+.pill{display:inline-flex;align-items:center;font-size:12.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--card2);color:var(--mute)}.pill.ok{background:color-mix(in srgb,#43a047 15%,var(--card));color:light-dark(#2e7d32,#81c784)}
+.wcard{background:linear-gradient(160deg,color-mix(in srgb,#7b6ef6 13%,var(--card)),var(--card) 70%);border-color:color-mix(in srgb,#7b6ef6 28%,var(--line))}
+.wrow{display:flex;align-items:center;gap:8px}.ww{font-size:26px;letter-spacing:-.01em;font-family:ui-serif,Georgia,serif}.wp{font-size:13px;font-style:italic;color:var(--mute)}
+.wm{margin:6px 0 4px;font-size:15.5px}.wex{margin:0 0 12px;color:var(--mute);font-style:italic;font-size:14.5px}
+.spp .spq{font-size:19px;font-weight:650;line-height:1.35;margin:6px 0 4px}
+.spf{margin:10px 0 0;padding-left:20px;display:grid;gap:4px;font-size:14.5px;color:var(--ink)}.spf li::marker{color:#7b6ef6;font-weight:700}
+.spidle{display:grid;gap:10px}.spb{width:100%;min-height:52px;font-size:16px}.sperr{background:color-mix(in srgb,#d64545 12%,var(--card));padding:10px 12px;border-radius:12px;margin:0}
+.spring{position:relative;width:min(240px,70vw);aspect-ratio:1;margin:4px auto 14px}.spring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.spring .trk{fill:none;stroke:var(--card2);stroke-width:12}.spring .arc{fill:none;stroke:#7b6ef6;stroke-width:12;stroke-linecap:round;transition:stroke-dashoffset .2s linear}
+.spring.rec .arc{stroke:#d64545}
+.spc{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:2px;text-align:center}
+.spc b{font-size:52px;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.spst{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.spring.rec .spst{color:#d64545}.spst i{width:9px;height:9px;border-radius:50%;background:#d64545;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.2}}
+.spdone{display:flex;align-items:center;gap:8px;font-weight:650;margin:0 0 10px}.spdone svg{width:20px;height:20px;color:#43a047}
+#spAudio,.sprow audio{width:100%;margin-top:6px}
+.spchk{display:flex;flex-wrap:wrap;gap:6px}
+.spconf{display:flex;gap:4px}.spconf button{border:0;background:none;font-size:30px;color:var(--line);min-width:44px;min-height:44px}.spconf button.on{color:#e3a008}
+.sprow{padding:10px 0;border-bottom:1px solid var(--line)}.sprow:last-child{border-bottom:0}.sph{display:flex;gap:4px;align-items:flex-start}
+.spqq{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:min(60vw,360px)}
+.wold{padding:8px 0;border-bottom:1px solid var(--line)}.wold:last-child{border-bottom:0}
+details.learn{border-bottom:1px solid var(--line);padding:4px 0}details.learn:last-child{border-bottom:0}details.learn summary{cursor:pointer;font-weight:650;padding:10px 0}details.learn p{margin:0 0 12px;color:var(--mute)}
 /* journal */
-.jbar{display:flex;gap:8px;align-items:center;margin-bottom:14px}
-.jbar input{flex:1;max-width:220px}
-.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:12px}
-.mood{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:60px;border:1px solid var(--line);background:var(--card2);border-radius:12px;font-size:13px;font-weight:600;padding:4px 2px}
-.mood i{width:16px;height:16px;border-radius:50%;background:var(--m)}
-.mood.on{border-color:var(--m);background:color-mix(in srgb,var(--m) 18%,var(--card));box-shadow:inset 0 0 0 1px var(--m)}
-.prompts{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
-.prompts .chip{flex:none;min-height:36px;font-weight:500}
-.jfoot{display:flex;gap:10px;align-items:center;margin-top:8px;font-size:13px;color:var(--mute);flex-wrap:wrap}
-.mstrip{display:grid;grid-template-columns:repeat(30,minmax(0,1fr));gap:3px;margin:6px 0 4px}
-.mstrip b{aspect-ratio:1/2.2;border-radius:4px;background:var(--card2)}
-.jent{display:flex;gap:14px;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:12px 4px;border-radius:0}
-.jent:last-child{border-bottom:0}
-.jent.cur{background:var(--card2);border-radius:12px}
-.jd{display:grid;justify-items:center;width:44px;flex:none;font-size:12px;color:var(--mute);font-weight:600;line-height:1.1}
+.jtabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;background:var(--card2);border:1px solid var(--line);border-radius:14px;margin-bottom:14px}
+.jtabs button{min-height:40px;border:0;background:none;border-radius:10px;font-weight:650;font-size:15px;color:var(--mute)}
+.jtabs button.on{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgb(0 0 0/.12)}
+.jpage{background:linear-gradient(180deg,color-mix(in srgb,var(--m) 16%,var(--card)) 0,var(--card) 240px);border-color:color-mix(in srgb,var(--m) 30%,var(--line));transition:background .4s}
+.jhead{display:flex;align-items:center;gap:4px}
+.jdate{flex:1;position:relative;display:grid;justify-items:center;text-align:center;cursor:pointer;padding:4px 0;border-radius:12px}
+.jdate .jwd{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:color-mix(in srgb,var(--m) 70%,var(--ink))}
+.jdate b{font-size:21px;letter-spacing:-.01em}
+.jdate input{position:absolute;inset:0;opacity:0;width:100%;height:100%;min-height:0;padding:0;border:0;cursor:pointer}
+.jstar{font-size:22px;color:var(--mute)}.jstar.on{color:#e3a008}
+.jmeta{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;min-height:4px;margin:2px 0 6px}
+.jpill{display:inline-flex;align-items:center;gap:4px;font-size:13px;font-weight:650;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,#ef6c35 14%,var(--card));color:light-dark(#b4461b,#ffa77e)}
+.chip.sm{min-height:34px;padding:0 12px;font-size:13px}
+.jq{font-size:13px;font-weight:700;color:var(--mute);margin:14px 0 8px;letter-spacing:.02em}
+.moods{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.mood{display:grid;justify-items:center;gap:2px;padding:8px 0 6px;border:1.5px solid transparent;background:var(--card2);border-radius:14px;transition:transform .15s}
+.mood .em{font-size:28px;line-height:1.1;filter:grayscale(.35);opacity:.8;transition:.15s}
+.mood small{font-size:12px;font-weight:650;color:var(--mute)}
+.mood.on{border-color:var(--mc);background:color-mix(in srgb,var(--mc) 20%,var(--card));transform:translateY(-2px)}
+.mood.on .em{filter:none;opacity:1;transform:scale(1.12)}.mood.on small{color:var(--ink)}
+.jtags{display:flex;flex-wrap:wrap;gap:6px}
+.jtag{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:var(--card2);font-size:13.5px;font-weight:600}
+.jtag i{width:8px;height:8px;border-radius:50%;background:var(--tc)}
+.jtag.on{background:var(--tc);border-color:var(--tc);color:#fff}.jtag.on i{background:#fff}
+.jtag.add{border-style:dashed;color:var(--mute);background:none}
+.jwrite{margin-top:16px}
+.jwrite textarea{display:block;min-height:200px;resize:none;overflow:hidden;border:0;border-radius:14px;background:color-mix(in srgb,var(--card2) 70%,transparent);padding:16px;font-size:17px;line-height:1.7;font-family:ui-serif,Georgia,"Times New Roman",serif}
+.jwrite textarea:focus{outline:2px solid color-mix(in srgb,var(--m) 50%,transparent);outline-offset:0}
+.qa{margin-top:12px;border-radius:14px;background:color-mix(in srgb,var(--qc) 9%,var(--card));border:1px solid color-mix(in srgb,var(--qc) 28%,var(--line));border-left:4px solid var(--qc);padding:10px 8px 8px 14px}
+.qh{display:flex;align-items:flex-start;gap:6px}.qh b{flex:1;font-size:15px;line-height:1.4;padding-top:6px;color:color-mix(in srgb,var(--qc) 70%,var(--ink))}
+.qi{font-size:22px;line-height:1;color:var(--qc);padding-top:4px}.ibtn.sm{width:34px;height:34px;min-height:34px;font-size:17px;color:var(--mute)}.ibtn.sm svg{width:16px;height:16px}
+.qa textarea{display:block;resize:none;overflow:hidden;border:0;background:none;padding:6px 6px 4px 0;font-size:16.5px;line-height:1.65;font-family:ui-serif,Georgia,"Times New Roman",serif;min-height:56px}
+.qa textarea:focus{outline:0}
+.qx{font-style:normal;font-weight:650;color:var(--mute)}
+.jtools{display:flex;gap:6px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.jfs-head{display:none}
+.jgrat{display:flex;align-items:center;gap:10px;margin-top:14px;padding:4px 4px 4px 14px;border-radius:14px;background:color-mix(in srgb,#e04f5f 9%,var(--card));border:1px solid color-mix(in srgb,#e04f5f 22%,var(--line))}
+.jgrat span{font-size:18px}.jgrat input{border:0;background:none;padding-left:0}
+.jfoot{display:flex;gap:10px;align-items:center;margin-top:10px}
+body.jfull{overflow:hidden}
+.jfull .jwrite{position:fixed;inset:0;z-index:70;margin:0;background:var(--card);display:flex;flex-direction:column;padding:calc(12px + env(safe-area-inset-top)) max(16px,calc((100vw - 720px)/2)) calc(12px + env(safe-area-inset-bottom))}
+.jfull .jfs-head{display:flex;align-items:center;gap:10px;padding:4px 0 12px;font-weight:650;color:var(--mute)}
+.jfull .jwrite textarea{flex:1;height:auto!important;overflow:auto;background:none;font-size:19px;padding:8px 2px}
+.jfull .jwrite textarea:focus{outline:0}.jfull .jtools{display:none}
+/* entries */
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.cal>b{font-size:12px;color:var(--mute);padding:2px 0}
+.cday{position:relative;aspect-ratio:1;border:0;border-radius:10px;background:var(--card2);font-size:14px;font-weight:600;color:var(--mute)}
+.cday.has{color:var(--ink);background:color-mix(in srgb,var(--m,var(--acc)) 30%,var(--card));box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--m,var(--acc)) 55%,transparent)}
+.cday.td{outline:2px solid var(--ink);outline-offset:-2px}.cday.cur{outline:2px solid var(--acc);outline-offset:1px}
+.cday:disabled{opacity:.35}.cday i{position:absolute;top:1px;right:3px;font-size:9px;font-style:normal;color:#e3a008}
+.jfilt{display:flex;gap:6px;overflow-x:auto;padding:10px 0 4px;scrollbar-width:none}.jfilt .chip{flex:none}
+.jfilt .chip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.jmh{display:flex;justify-content:space-between;align-items:baseline;font-size:15px;margin:16px 2px 6px}.jmh span{font-size:12px;color:var(--mute);font-weight:600}
+.jent{display:flex;gap:12px;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--m);padding:12px;border-radius:14px;margin-bottom:8px}
+.jent.cur{background:var(--card2)}
+.jd{display:grid;justify-items:center;align-content:start;width:38px;flex:none;font-size:12px;color:var(--mute);font-weight:600;line-height:1.1}
 .jd b{font-size:22px;color:var(--ink)}
+.jb{display:grid;gap:4px;min-width:0}
+.jt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:13px;font-weight:650}
+.jt .em{font-size:16px}.jt .st{color:#e3a008}
+.tg{font-size:11.5px;font-weight:650;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--tc) 16%,var(--card));color:color-mix(in srgb,var(--tc) 75%,var(--ink))}
+.jx{font-size:14.5px;line-height:1.5;color:var(--ink);overflow:hidden;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+mark{background:color-mix(in srgb,#ffd54a 60%,transparent);color:inherit;border-radius:3px;padding:0 1px}
+/* insights */
+.jst{grid-template-columns:repeat(4,1fr)}@media(max-width:520px){.jst{grid-template-columns:repeat(2,1fr)}}
+.wbars{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;align-items:end;height:130px}
+.wbars div{display:grid;grid-template-rows:1fr auto;height:100%;gap:4px;text-align:center}
+.wbars i{align-self:end;border-radius:8px 8px 4px 4px;background:var(--card2);min-height:4px}
+.wbars span{font-size:11px;color:var(--mute)}
+.jins{padding:10px 12px;border-radius:12px;margin-bottom:10px;font-size:14.5px}
+.jins.up{background:color-mix(in srgb,#43a047 13%,var(--card))}.jins.dn{background:color-mix(in srgb,#e5883a 14%,var(--card))}
+.tbars{display:grid;gap:8px}
+.tb{display:grid;grid-template-columns:110px 1fr 26px;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.tb .n{display:flex;align-items:center;gap:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.tb .tbar{height:10px;border-radius:6px;background:var(--card2);overflow:hidden}.tb .tbar i{display:block;height:100%;border-radius:6px;max-width:none}
+.glist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.glist li{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,#e04f5f 8%,var(--card))}
+.glist small{color:var(--mute);flex:none}
+.trow{display:flex;align-items:center;gap:10px;padding:4px 0;border-bottom:1px solid var(--line)}
+.swatches{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.swatches label{position:relative}.swatches input{position:absolute;opacity:0}
+.swatches i{display:block;width:30px;height:30px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.swatches input:checked+i{box-shadow:0 0 0 2px var(--ink)}
 .jb{display:grid;gap:2px;flex:1}
 .jt{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mute);font-weight:600}
-.md{width:10px;height:10px;border-radius:50%;background:var(--m);display:inline-block}
+.md{width:10px;height:10px;border-radius:50%;background:var(--m);display:inline-block;margin-right:4px;vertical-align:-1px}
 .jx{font-size:15px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 
 /* days since */
@@ -338,7 +430,8 @@ const fmtDate=(d,o={weekday:'long',day:'numeric',month:'long'})=>d.toLocaleDateS
 const fmtTime=ts=>new Date(ts).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
 const fmtDT=ts=>new Date(ts).toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'});
 const toLocalInput=ts=>{const d=new Date(ts);return `${key(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}`};
-const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const plural=(n,w,pl)=>`${n} ${n===1?w:(pl||w+'s')}`;
+const fmtShort=ts=>new Date(ts).toLocaleDateString(undefined,{day:'numeric',month:'short'});
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const WD=['Su','Mo','Tu','We','Th','Fr','Sa'];
 
@@ -350,6 +443,12 @@ const I={
  since:'<svg viewBox="0 0 24 24"><path d="M5 22V3M5 4h12l-2.5 4.5L17 13H5"/></svg>',
  gear:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
  plus:'<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>',
+ mic:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+ voice:'<svg viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/></svg>',
+ stop:'<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+ trash:'<svg viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13"/></svg>',
+ speak:'<svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+ dl:'<svg viewBox="0 0 24 24"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"/></svg>',
  check:'<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7"/></svg>',
  x:'<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg>',
  edit:'<svg viewBox="0 0 24 24"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>',
@@ -364,8 +463,9 @@ const I={
  skip:'<svg viewBox="0 0 24 24"><path d="M6 5l9 7-9 7zM18 5v14"/></svg>'
 };
 const COLORS=['#2f5bea','#0f9d8a','#43a047','#d99a00','#ef6c35','#e04f5f','#a35bd8','#607080'];
-const MOODS=[{v:1,n:'Rough',c:'#d64545'},{v:2,n:'Low',c:'#e5883a'},{v:3,n:'Okay',c:'#c7a92c'},{v:4,n:'Good',c:'#4fae62'},{v:5,n:'Great',c:'#1f9e8f'}];
-const PROMPTS=['What went well today?','What drained my energy?','What am I grateful for?','What did I learn?','One thing to do better tomorrow'];
+const MOODS=[{v:1,n:'Rough',c:'#d64545',e:'😣'},{v:2,n:'Low',c:'#e5883a',e:'😕'},{v:3,n:'Okay',c:'#c7a92c',e:'😐'},{v:4,n:'Good',c:'#4fae62',e:'🙂'},{v:5,n:'Great',c:'#1f9e8f',e:'😄'}];
+const DEF_JTAGS=[['Work','#607080'],['Gym','#ef6c35'],['Study','#2f5bea'],['Quran','#0f9d8a'],['Arabic','#a35bd8'],['Family','#e04f5f'],['Friends','#d99a00'],['Rest','#43a047'],['Outdoors','#3f9fd6'],['Slept well','#7b6ef6']].map(([n,c])=>({n,c}));
+const PROMPTS=['What went well today?','What drained my energy?','What did I learn today?','One thing to do better tomorrow','What am I proud of this week?','What’s on my mind that I haven’t said out loud?','When did I feel most like myself today?','What would make tomorrow a good day?','What am I avoiding, and why?','Who made my day better?','What did I spend too much time on?','What’s one small win from today?'];
 const MILESTONES=[1,3,7,14,21,30,60,90,120,180,270,365,500,730,1000,1095,1500,1825,3650];
 const HABIT_IDEAS=['Gym session','Arabic practice','DevOps study','Read 20 minutes','Drink 2 litres of water','Walk 8,000 steps','In bed by 11pm'];
 const QUIT_IDEAS=['Social media scrolling','Junk food','Energy drinks','Smoking','Phone in bed','Fizzy drinks'];
@@ -373,7 +473,7 @@ const MODE={work:{n:'Focus',c:'var(--acc)'},short:{n:'Short break',c:'#1f9e8f'},
 
 /* ---------- data ---------- */
 const STORE='keel:data',TSTORE='keel:timer',VSTORE='keel:view';
-const blank=()=>({v:1,habits:[],journal:{},counters:[],todos:[],sessions:[],deleted:{},
+const blank=()=>({v:1,habits:[],journal:{},jtags:DEF_JTAGS.map(t=>({...t})),counters:[],todos:[],sessions:[],speak:[],deleted:{},
  focus:{work:25,short:5,long:15,every:4,sound:true,auto:false,awake:true,deep:true,secs:false},theme:'system',lastExport:0});
 const okId=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x)?x:uid();
 const okKey=k=>/^\d{4}-\d\d-\d\d$/.test(k);
@@ -381,13 +481,16 @@ const okCol=c=>/^#[0-9a-f]{3,8}$/i.test(c)?c:COLORS[0];
 const okNum=(x,d=0)=>Number.isFinite(+x)?+x:d;
 const arr=x=>Array.isArray(x)?x:[];
 function normalize(d){const b=blank();
- const journal={};for(const k in (d.journal||{})){const e=d.journal[k];if(okKey(k)&&e&&typeof e==='object'){const m=Math.round(okNum(e.mood));journal[k]={text:String(e.text||''),mood:m>=1&&m<=5?m:0,u:okNum(e.u)}}}
+ const journal={};for(const k in (d.journal||{})){const e=d.journal[k];if(okKey(k)&&e&&typeof e==='object'){const m=Math.round(okNum(e.mood));journal[k]={text:String(e.text||''),mood:m>=1&&m<=5?m:0,tags:arr(e.tags).filter(t=>typeof t==='string'&&t.trim()).map(t=>t.trim().slice(0,24)).slice(0,15),grat:String(e.grat||'').slice(0,300),star:!!e.star,qa:arr(e.qa).filter(x=>x&&typeof x.q==='string'&&x.q.trim()).slice(0,12).map(x=>({q:x.q.slice(0,160),a:String(x.a||'').slice(0,8000)})),u:okNum(e.u)}}}
  const log=l=>{const o={};for(const k in (l||{}))if(okKey(k))o[k]=okNum(l[k]);return o};
- return{...b,...d,focus:{...b.focus,...(d.focus||{})},deleted:d.deleted&&typeof d.deleted==='object'?d.deleted:{},journal,
+ const jtags=Array.isArray(d.jtags)?d.jtags.filter(t=>t&&typeof t.n==='string'&&t.n.trim()).map(t=>({n:t.n.trim().slice(0,24),c:okCol(t.c)})):b.jtags;
+ return{...b,...d,focus:{...b.focus,...(d.focus||{})},deleted:d.deleted&&typeof d.deleted==='object'?d.deleted:{},journal,jtags,
  habits:arr(d.habits).filter(h=>h&&h.name).map(h=>{const days=arr(h.days).map(Number).filter(x=>x>=0&&x<=6);return{...h,id:okId(h.id),name:String(h.name),color:okCol(h.color),days:days.length?days:[0,1,2,3,4,5,6],log:log(h.log),created:okKey(h.created)?h.created:key(),u:okNum(h.u)}}),
  counters:arr(d.counters).filter(c=>c&&c.name).map(c=>({...c,id:okId(c.id),name:String(c.name),start:Math.min(okNum(c.start,Date.now()),Date.now()),u:okNum(c.u),resets:arr(c.resets).filter(r=>r).map(r=>({at:okNum(r.at),len:okNum(r.len),note:String(r.note||'')}))})),
  todos:arr(d.todos).filter(x=>x&&x.text).map(x=>({...x,id:okId(x.id),text:String(x.text),done:!!x.done,doneAt:okNum(x.doneAt),u:okNum(x.u),date:okKey(x.date)?x.date:key()})),
- sessions:arr(d.sessions).filter(x=>x&&x.at).map(x=>({...x,id:okId(x.id),at:okNum(x.at),mins:okNum(x.mins),label:String(x.label||''),u:okNum(x.u)}))}}
+ sessions:arr(d.sessions).filter(x=>x&&x.at).map(x=>({...x,id:okId(x.id),at:okNum(x.at),mins:okNum(x.mins),label:String(x.label||''),u:okNum(x.u)})),
+ speak:arr(d.speak).filter(x=>x&&x.at&&typeof x.word==='string').map(x=>({id:okId(x.id),at:okNum(x.at),word:x.word.slice(0,40),prompt:String(x.prompt||'').slice(0,300),cat:String(x.cat||''),secs:Math.min(600,okNum(x.secs)),checks:arr(x.checks).filter(c=>typeof c==='string').slice(0,8),conf:Math.max(0,Math.min(5,okNum(x.conf))),note:String(x.note||'').slice(0,500),rec:!!x.rec,u:okNum(x.u)})),
+ mk:typeof d.mk==='string'&&/^[A-Za-z0-9+/=]{40,48}$/.test(d.mk)?d.mk:undefined}}
 /* passcode lock: when on, everything in STORE is AES-256-GCM encrypted with a key derived from the passcode */
 const ITER=600000,te=new TextEncoder(),td=new TextDecoder();
 let locked=false,LK=null,LSALT=null,LIT=ITER,lockDelay=1,hiddenAt=0,fails=0,waitUntil=0;
@@ -430,9 +533,11 @@ function merge(a,b){
  const counters=byId(a.counters,b.counters,(x,y)=>{const n={...newer(x,y)};const r=new Map();for(const z of[...x.resets,...y.resets])r.set(z.at,z);n.resets=[...r.values()].sort((p,q)=>p.at-q.at);return n});
  const todos=byId(a.todos,b.todos,newer);
  const sessions=byId(a.sessions,b.sessions,x=>x);
+ const speak=byId(a.speak||[],b.speak||[],(x,y)=>({...newer(x,y),rec:x.rec}));
  const journal={...a.journal};for(const k in b.journal){const x=journal[k],y=b.journal[k];journal[k]=x?newer(x,y):y}
  for(const k in journal)if(del['j:'+k]>=(journal[k].u||0))delete journal[k];
- return{...a,habits,counters,todos,sessions,journal,deleted:del};
+ const jtags=[...(a.jtags||[])];for(const t of (b.jtags||[]))if(!jtags.some(x=>x.n.toLowerCase()===t.n.toLowerCase()))jtags.push(t);
+ return{...a,habits,counters,todos,sessions,journal,jtags,speak,mk:a.mk||b.mk,deleted:del};
 }
 
 /* ---------- habits logic ---------- */
@@ -521,7 +626,7 @@ function updTimer(){
 const focusMins=k=>S.sessions.filter(s=>key(new Date(s.at))===k).reduce((a,s)=>a+s.mins,0);
 
 /* ---------- views ---------- */
-const VIEWS={today:{t:'Today',n:'Today'},habits:{t:'Habits',n:'Habits'},focus:{t:'Focus',n:'Focus'},journal:{t:'Journal',n:'Journal'},since:{t:'Days since',n:'Days since'}};
+const VIEWS={today:{t:'Today',n:'Today'},habits:{t:'Habits',n:'Habits'},focus:{t:'Focus',n:'Focus'},journal:{t:'Journal',n:'Journal'},since:{t:'Days since',n:'Days since'},speak:{t:'Speak',n:'Speak',hide:true}};
 let cur=location.hash.slice(1);
 if(!VIEWS[cur]){try{cur=localStorage.getItem(VSTORE)}catch(e){}if(!VIEWS[cur])cur='today'}
 let curJ=key(),jLimit=60;
@@ -556,6 +661,371 @@ function taskCard(){
 function setTaskDay(k){const tk=key();if(k<tk)k=tk;if(k===tDay)return;tSlide=k>tDay?'next':'prev';tDay=k;
  const c=$('#taskCard');if(c){c.innerHTML=taskCard()}else render()}
 
+const WORDS=[
+['articulate','adjective','Able to express ideas clearly and effectively in speech or writing.','She gave an articulate answer that the whole panel understood.'],
+['concise','adjective','Giving a lot of information clearly in few words.','Keep your update concise: what changed, why, and what is next.'],
+['pragmatic','adjective','Dealing with things sensibly and realistically, based on what works in practice.','We took a pragmatic approach and fixed the biggest risk first.'],
+['meticulous','adjective','Showing great attention to detail; very careful and precise.','He was meticulous about testing every change before deploying it.'],
+['resilient','adjective','Able to recover quickly from difficulties or failures.','A resilient system keeps working even when one server goes down.'],
+['candid','adjective','Truthful and straightforward; frank.','I appreciated her candid feedback on my presentation.'],
+['tenacious','adjective','Not giving up easily; persistent and determined.','Learning a language takes a tenacious attitude.'],
+['eloquent','adjective','Fluent and persuasive in speaking or writing.','His eloquent closing made the room go quiet.'],
+['ambiguous','adjective','Open to more than one interpretation; unclear.','The ticket was ambiguous, so I asked the client what they meant.'],
+['coherent','adjective','Logical and consistent; easy to follow.','Give your answer a coherent structure: point, reason, example.'],
+['diligent','adjective','Showing care and steady effort in one’s work.','Diligent revision every evening paid off in the exam.'],
+['proactive','adjective','Acting in advance to deal with an expected problem, rather than reacting later.','Being proactive, he flagged the outage risk before it happened.'],
+['succinct','adjective','Briefly and clearly expressed.','Her summary was succinct: three bullet points, nothing wasted.'],
+['nuanced','adjective','Showing subtle differences or shades of meaning.','The debate needs a more nuanced view than just yes or no.'],
+['robust','adjective','Strong and able to withstand pressure or problems.','We need a robust backup plan in case the migration fails.'],
+['scalable','adjective','Able to grow or handle more work without losing performance.','Containers make the service more scalable at peak times.'],
+['feasible','adjective','Possible to do easily or conveniently; achievable.','Is it feasible to finish the course by March?'],
+['plausible','adjective','Seeming reasonable or probable.','That is a plausible explanation, but let us check the logs.'],
+['tangible','adjective','Real and able to be shown or measured.','Talk about tangible results, like cutting load time by half.'],
+['versatile','adjective','Able to adapt to many different functions or activities.','Python is a versatile language used for scripts and web apps.'],
+['astute','adjective','Quick to notice and understand things, especially to your advantage.','An astute question showed she had read the report closely.'],
+['composed','adjective','Calm and in control of your feelings.','Stay composed even when the interviewer pushes back.'],
+['credible','adjective','Able to be believed; convincing.','Specific numbers make your story more credible.'],
+['empathetic','adjective','Able to understand and share the feelings of others.','A good manager is empathetic when someone is struggling.'],
+['inquisitive','adjective','Curious and eager to learn or know more.','Stay inquisitive and ask why a system was built that way.'],
+['methodical','adjective','Done in an orderly, systematic way.','A methodical approach to debugging saves hours.'],
+['objective','adjective','Not influenced by personal feelings; based on facts.','Try to give an objective review of your own recording.'],
+['persuasive','adjective','Good at making people agree or believe something.','A persuasive pitch explains the problem before the solution.'],
+['prudent','adjective','Acting with care and thought for the future.','It is prudent to save three months of expenses.'],
+['rigorous','adjective','Extremely thorough and careful.','The certification has a rigorous practical exam.'],
+['steadfast','adjective','Firm and unwavering in belief or purpose.','He stayed steadfast in his routine through a busy month.'],
+['transparent','adjective','Open and honest, with nothing hidden; easy to see through.','Be transparent about what went wrong in the incident.'],
+['vigilant','adjective','Keeping careful watch for possible danger or problems.','Security teams must stay vigilant for phishing emails.'],
+['amiable','adjective','Friendly and pleasant.','The new colleague was amiable and easy to work with.'],
+['assertive','adjective','Confident and direct in stating your views, without being aggressive.','Be assertive when you ask for the resources you need.'],
+['benevolent','adjective','Well-meaning and kind.','A benevolent neighbour helped us move the furniture.'],
+['conscientious','adjective','Wishing to do one’s work well and thoroughly.','A conscientious engineer documents what they build.'],
+['decisive','adjective','Able to make decisions quickly and effectively.','In an outage, a decisive leader keeps everyone focused.'],
+['diplomatic','adjective','Tactful in dealing with people; avoiding offence.','Give diplomatic feedback: start with what worked.'],
+['frugal','adjective','Careful with money; not wasteful.','A frugal month helped him pay for the course.'],
+['humble','adjective','Having a modest view of your own importance.','Stay humble and credit the team in your answer.'],
+['impartial','adjective','Treating all sides equally; fair.','A judge must remain impartial.'],
+['lucid','adjective','Expressed clearly; easy to understand.','His lucid explanation of DNS finally made it click.'],
+['opportune','adjective','Well-timed; happening at a good moment.','The quiet week was an opportune time to study.'],
+['pivotal','adjective','Of crucial importance; central to what happens next.','That internship was pivotal in my career change.'],
+['prolific','adjective','Producing a lot of work or results.','He is a prolific writer, posting a blog every week.'],
+['salient','adjective','Most noticeable or important.','Summarise the salient points in your first sentence.'],
+['sincere','adjective','Genuine and honest in feeling.','A sincere thank-you goes a long way.'],
+['tactful','adjective','Showing sensitivity in dealing with difficult issues.','She was tactful when pointing out the mistake.'],
+['adept','adjective','Very skilled or proficient at something.','He became adept at writing Bash scripts.'],
+['autonomous','adjective','Able to act independently, without being controlled.','The team works in an autonomous way with little supervision.'],
+['cohesive','adjective','Forming a united whole; working well together.','A cohesive team shares knowledge freely.'],
+['comprehensive','adjective','Complete; including all or nearly all elements.','Write a comprehensive checklist before the deployment.'],
+['consistent','adjective','Acting or done in the same way over time.','Consistent practice beats occasional long sessions.'],
+['efficient','adjective','Achieving the most with the least wasted time or effort.','Supersets make the workout more efficient.'],
+['innovative','adjective','Introducing new ideas; original and creative.','They took an innovative approach to monitoring.'],
+['intuitive','adjective','Easy to understand or use without explicit instruction.','A good app feels intuitive from the first tap.'],
+['obsolete','adjective','No longer used or useful; out of date.','That server runs an obsolete operating system.'],
+['optimal','adjective','The best or most favourable.','What is the optimal time to study: morning or evening?'],
+['paramount','adjective','More important than anything else.','Security is paramount when handling customer data.'],
+['redundant','adjective','No longer needed, or duplicated as a backup.','We keep redundant copies of the database in two regions.'],
+['seamless','adjective','Smooth and continuous, with no obvious breaks.','The switch to the new system was seamless for users.'],
+['viable','adjective','Capable of working successfully.','Is freelancing a viable option while I study?'],
+['volatile','adjective','Liable to change rapidly and unpredictably.','Crypto prices are notoriously volatile.'],
+['alleviate','verb','To make suffering, a problem or a pain less severe.','Stretching can alleviate stiffness after long shifts.'],
+['augment','verb','To make something greater by adding to it.','He augmented his degree with hands-on labs.'],
+['bolster','verb','To support or strengthen.','Real projects bolster a CV more than certificates alone.'],
+['clarify','verb','To make something clearer or easier to understand.','Can you clarify what you mean by "urgent"?'],
+['collaborate','verb','To work jointly with others on something.','We collaborated with the security team on the fix.'],
+['consolidate','verb','To combine into a single, stronger whole.','Consolidate your notes into one place each week.'],
+['convey','verb','To communicate or make an idea known.','Your tone conveys as much as your words.'],
+['cultivate','verb','To develop a quality or skill through effort.','Cultivate the habit of reading every night.'],
+['delegate','verb','To give a task or responsibility to someone else.','Good leaders know what to delegate.'],
+['elaborate','verb','To add more detail to something already said.','Could you elaborate on how you solved it?'],
+['emphasise','verb','To give special importance to something.','Pause before the key point to emphasise it.'],
+['enhance','verb','To improve the quality or value of something.','Good lighting enhances a video call.'],
+['expedite','verb','To make something happen sooner or more quickly.','Automation expedites the release process.'],
+['facilitate','verb','To make an action or process easier.','She facilitated the meeting and kept it on track.'],
+['foster','verb','To encourage the development of something.','Mentoring fosters confidence in new joiners.'],
+['galvanise','verb','To shock or excite someone into taking action.','The failed exam galvanised him into a strict routine.'],
+['implement','verb','To put a plan or decision into effect.','We implemented the change over the weekend.'],
+['infer','verb','To reach a conclusion from evidence rather than direct statements.','From the error message, we can infer the disk is full.'],
+['leverage','verb','To use something to maximum advantage.','Leverage your security background in DevOps interviews.'],
+['mitigate','verb','To make something less severe or harmful.','Backups mitigate the risk of ransomware.'],
+['navigate','verb','To find your way through something complex.','She navigated the difficult conversation calmly.'],
+['negotiate','verb','To discuss something to reach an agreement.','Always negotiate your first salary offer.'],
+['optimise','verb','To make something as effective as possible.','We optimised the query and it ran ten times faster.'],
+['persevere','verb','To continue despite difficulty or delay.','Persevere through the boring middle of any course.'],
+['prioritise','verb','To decide the order of importance of tasks.','Prioritise the task that unblocks others.'],
+['reconcile','verb','To make two conflicting things consistent or compatible.','It is hard to reconcile long shifts with daily study.'],
+['refine','verb','To improve something by making small changes.','Refine your answer after listening to the recording.'],
+['reiterate','verb','To say something again for emphasis or clarity.','Let me reiterate the main point before we finish.'],
+['scrutinise','verb','To examine something closely and thoroughly.','The auditor scrutinised every access log.'],
+['streamline','verb','To make a process simpler and more efficient.','We streamlined onboarding from two weeks to three days.'],
+['substantiate','verb','To provide evidence to support a claim.','Substantiate your claims with numbers in interviews.'],
+['synthesise','verb','To combine different ideas into a coherent whole.','Synthesise what you learned into one page of notes.'],
+['troubleshoot','verb','To find and fix problems in a system.','He spent the shift troubleshooting a network issue.'],
+['undermine','verb','To weaken gradually, often in a hidden way.','Constant phone checks undermine deep focus.'],
+['validate','verb','To check or prove that something is correct.','Validate the input before saving it.'],
+['advocate','verb','To publicly support or recommend.','I advocate small, frequent releases.'],
+['anticipate','verb','To expect or predict, and prepare for it.','Anticipate the follow-up questions they will ask.'],
+['captivate','verb','To attract and hold someone’s attention.','A good story captivates the audience from the first line.'],
+['compel','verb','To force or strongly persuade someone to do something.','Curiosity compelled him to read the source code.'],
+['contemplate','verb','To think deeply about something.','He contemplated changing careers for a year.'],
+['deliberate','verb','To think carefully before deciding.','The panel deliberated for an hour.'],
+['discern','verb','To recognise or notice something that is not obvious.','It takes practice to discern good advice from noise.'],
+['empower','verb','To give someone the confidence or authority to do something.','Clear goals empower a team to act.'],
+['endeavour','verb','To try hard to achieve something.','I endeavour to study for an hour each day.'],
+['entail','verb','To involve something as a necessary part.','What does the role entail day to day?'],
+['exemplify','verb','To be a typical example of something.','Her work ethic exemplifies the team’s values.'],
+['hinder','verb','To create difficulties that slow something down.','Poor sleep hinders recovery and focus.'],
+['illuminate','verb','To help explain or make something clearer.','A simple diagram can illuminate a complex idea.'],
+['initiate','verb','To cause something to begin.','He initiated a weekly knowledge-sharing session.'],
+['juxtapose','verb','To place two things side by side to compare or contrast.','The talk juxtaposed old and new ways of deploying apps.'],
+['perceive','verb','To become aware of or understand something in a particular way.','How do you want the panel to perceive you?'],
+['procrastinate','verb','To delay or postpone something that needs doing.','I procrastinate less when tasks are small and clear.'],
+['rectify','verb','To put something right; correct.','We rectified the misconfiguration within an hour.'],
+['resonate','verb','To have a strong effect on someone, often emotionally.','Personal stories resonate more than statistics.'],
+['sustain','verb','To keep something going over time.','You can only sustain a routine that fits your life.'],
+['acumen','noun','The ability to make good judgements and quick decisions.','Her business acumen grew the company fast.'],
+['adversity','noun','Difficult or unpleasant circumstances.','He showed real character in the face of adversity.'],
+['aptitude','noun','A natural ability to do something.','She has an aptitude for languages.'],
+['benchmark','noun','A standard used to compare or measure things.','Use your first recording as a benchmark.'],
+['bottleneck','noun','A point where progress is slowed or blocked.','The database was the bottleneck, not the servers.'],
+['catalyst','noun','Something that causes or speeds up an important change.','Losing that job was the catalyst for my career switch.'],
+['clarity','noun','The quality of being clear and easy to understand.','Clarity beats complexity in any presentation.'],
+['composure','noun','The state of being calm and in control.','He kept his composure when the demo crashed.'],
+['consensus','noun','General agreement among a group.','After an hour we reached a consensus.'],
+['conviction','noun','A firmly held belief, or the confidence it shows.','Speak with conviction about what you have built.'],
+['credibility','noun','The quality of being trusted and believed in.','Admitting a mistake can increase your credibility.'],
+['diligence','noun','Careful and persistent work or effort.','Due diligence means checking before you commit.'],
+['discipline','noun','Training yourself to follow rules or a routine.','Motivation fades; discipline gets the work done.'],
+['empathy','noun','The ability to understand and share another person’s feelings.','Empathy makes you a better teammate and speaker.'],
+['endurance','noun','The ability to keep going through something difficult or long.','The 4×4 intervals build endurance.'],
+['foresight','noun','The ability to predict and plan for the future.','With foresight, he booked the exam months ahead.'],
+['initiative','noun','The ability to act independently and start things.','She showed initiative by automating the report.'],
+['integrity','noun','The quality of being honest and having strong moral principles.','Integrity means doing the right thing when no one is watching.'],
+['insight','noun','A deep and accurate understanding of something.','The retrospective gave us real insight into the delay.'],
+['momentum','noun','The force that keeps something moving or growing.','Small daily wins build momentum.'],
+['nuance','noun','A subtle difference in meaning, expression or sound.','Learning Arabic means noticing every nuance.'],
+['perspective','noun','A particular way of viewing things.','Living abroad gave him a new perspective.'],
+['precedent','noun','An earlier event used as an example for later situations.','There is no precedent for an outage this long.'],
+['rapport','noun','A close, friendly relationship of mutual understanding.','Build rapport with the interviewer in the first minute.'],
+['repertoire','noun','The full range of skills or things someone can do.','Add Terraform to your repertoire this year.'],
+['resilience','noun','The capacity to recover quickly from difficulties.','Resilience is built by getting through hard weeks.'],
+['scrutiny','noun','Close and critical examination.','The new policy came under scrutiny.'],
+['synergy','noun','The extra benefit when parts work together better than alone.','There is real synergy between security and DevOps skills.'],
+['tenacity','noun','Persistent determination.','Her tenacity got her through three rejections.'],
+['trajectory','noun','The path or direction something takes over time.','Your career trajectory matters more than your current title.'],
+['versatility','noun','The ability to adapt to many different tasks.','Employers value versatility in junior engineers.'],
+['vulnerability','noun','A weakness that can be exploited or that exposes someone to harm.','The scan found a critical vulnerability in the web server.'],
+['brevity','noun','The quality of using few words; shortness.','Brevity is a gift to busy listeners.'],
+['cadence','noun','The rhythm and flow of speech or of a routine.','Vary your cadence so you do not sound flat.'],
+['candour','noun','The quality of being open and honest.','I respect the candour of your feedback.'],
+['emphasis','noun','Special importance or attention given to something.','Put the emphasis on the result, not the process.'],
+['inflection','noun','The rise and fall of the voice when speaking.','A rising inflection can make a statement sound like a question.'],
+['rhetoric','noun','The art of persuasive speaking or writing.','Good rhetoric uses stories, contrast and repetition.'],
+['anecdote','noun','A short, interesting story about a real event or person.','Open your talk with a quick anecdote.'],
+['analogy','noun','A comparison that explains one thing by likening it to another.','The analogy of shipping containers explains Docker well.'],
+['premise','noun','An idea that forms the basis of an argument.','The premise of the talk is that automation saves time.'],
+['rebuttal','noun','An argument that disproves or contradicts another.','Prepare a calm rebuttal to the toughest objection.'],
+['caveat','noun','A warning or condition to be considered.','One caveat: this only works on Linux.'],
+['epiphany','noun','A sudden, powerful realisation.','I had an epiphany: I enjoy building more than monitoring.'],
+['hindsight','noun','Understanding a situation only after it has happened.','In hindsight, I should have asked for help sooner.'],
+['milestone','noun','An important stage or event in a process.','Passing the first certification was a big milestone.'],
+['paradigm','noun','A typical model or way of thinking about something.','Cloud computing shifted the paradigm for running servers.'],
+['prerequisite','noun','Something required before something else can happen.','Linux basics are a prerequisite for most DevOps roles.'],
+['ubiquitous','adjective','Present or found everywhere.','Smartphones are ubiquitous, and so are their distractions.'],
+['magnanimous','adjective','Generous or forgiving, especially towards a rival or someone less powerful.','He was magnanimous in victory and thanked the other team.'],
+['ephemeral','adjective','Lasting for a very short time.','Motivation is ephemeral; habits last.'],
+['fastidious','adjective','Very attentive to accuracy and detail; hard to please.','She is fastidious about clean code.'],
+['gregarious','adjective','Fond of company; sociable.','Gregarious people often enjoy networking events.'],
+['indispensable','adjective','Absolutely necessary.','Version control is indispensable on any team.'],
+['judicious','adjective','Having or showing good judgement.','Make judicious use of your study time.'],
+['laconic','adjective','Using very few words.','His laconic reply was simply: "Done."'],
+['mundane','adjective','Ordinary and lacking interest or excitement.','Automate the mundane tasks first.'],
+['quintessential','adjective','Representing the most perfect or typical example.','It was the quintessential British summer: rain.'],
+['sagacious','adjective','Having good judgement and wisdom.','A sagacious mentor tells you what you need to hear.'],
+['serendipity','noun','Finding something good by chance.','By serendipity, I met my future manager at a meetup.'],
+['unequivocal','adjective','Leaving no doubt; completely clear.','The answer was an unequivocal yes.'],
+['zeal','noun','Great energy and enthusiasm for a cause or goal.','He studied with real zeal after the career change.'],
+['ameliorate','verb','To make something bad or unsatisfactory better.','Small changes can ameliorate a stressful commute.'],
+['circumspect','adjective','Cautious; unwilling to take risks.','Be circumspect about sharing passwords, even with IT.'],
+['deference','noun','Polite respect for someone’s opinion or position.','Out of deference to the chair, he waited to speak.'],
+['equanimity','noun','Mental calmness, especially in a difficult situation.','Meet setbacks with equanimity and keep going.'],
+['fortitude','noun','Courage in pain or difficulty.','It takes fortitude to train after a ten-hour shift.'],
+['gravitas','noun','Seriousness and dignity that earns respect.','Slow, deliberate speech adds gravitas.'],
+['impetus','noun','Something that drives an action or makes it happen faster.','The deadline gave us the impetus to finish.'],
+['latitude','noun','Freedom to act or think as you choose.','The manager gave him latitude to design the solution.'],
+['pragmatism','noun','A practical approach to problems, focused on what works.','Pragmatism over perfection gets projects shipped.'],
+['tenable','adjective','Able to be defended against criticism; reasonable.','Working seven days a week is not a tenable plan.'],
+];
+const SPEAK_PROMPTS=[
+['Interview','Tell me about yourself and why you are moving into DevOps.','STAR'],
+['Interview','Describe a time you solved a difficult problem at work.','STAR'],
+['Interview','Tell me about a mistake you made and what you learned.','STAR'],
+['Interview','Describe a time you had to learn something new quickly.','STAR'],
+['Interview','Tell me about a time you disagreed with someone at work.','STAR'],
+['Interview','What is your biggest strength, and how has it helped you?','STAR'],
+['Interview','Describe a project you are proud of.','STAR'],
+['Interview','Tell me about a time you worked under pressure.','STAR'],
+['Interview','Why should we hire you over someone with more experience?','PREP'],
+['Interview','Where do you see yourself in three years?','PREP'],
+['Interview','Describe a time you improved a process.','STAR'],
+['Interview','Tell me about a time you had to explain something technical to a non-technical person.','STAR'],
+['Explain','Explain what a container is to a friend who does not work in tech.','EXPLAIN'],
+['Explain','Explain what DevOps is and why companies care about it.','EXPLAIN'],
+['Explain','Explain how the internet gets a web page to your phone.','EXPLAIN'],
+['Explain','Explain what phishing is and how to spot it.','EXPLAIN'],
+['Explain','Explain what the cloud actually is.','EXPLAIN'],
+['Explain','Explain why backups matter, using a real-life example.','EXPLAIN'],
+['Explain','Explain how to build a habit that sticks.','EXPLAIN'],
+['Explain','Explain the rules of a sport or game you enjoy.','EXPLAIN'],
+['Explain','Explain how to make your favourite meal.','EXPLAIN'],
+['Explain','Explain what a password manager does and why people should use one.','EXPLAIN'],
+['Explain','Explain the difference between being busy and being productive.','EXPLAIN'],
+['Explain','Teach someone one thing you learned this week.','EXPLAIN'],
+['Opinion','Should everyone learn to code? Argue your view.','PREP'],
+['Opinion','Is working from home better than working in an office?','PREP'],
+['Opinion','Are smartphones doing more harm than good?','PREP'],
+['Opinion','Is a university degree still worth it?','PREP'],
+['Opinion','Should social media have age limits?','PREP'],
+['Opinion','Is it better to be a specialist or a generalist?','PREP'],
+['Opinion','Will AI create more jobs than it removes?','PREP'],
+['Opinion','Is it better to save money or invest in experiences?','PREP'],
+['Opinion','Should workplaces move to a four-day week?','PREP'],
+['Opinion','Is talent or hard work more important for success?','PREP'],
+['Opinion','What is the most underrated skill in any career?','PREP'],
+['Opinion','Should people change careers in their late twenties?','PREP'],
+['Story','Tell the story of a day that changed your direction.','STORY'],
+['Story','Describe a person who influenced you and how.','STORY'],
+['Story','Tell the story of a time you were completely out of your comfort zone.','STORY'],
+['Story','Describe your best memory from university.','STORY'],
+['Story','Tell the story of a goal you achieved and what it took.','STORY'],
+['Story','Describe a trip or journey that taught you something.','STORY'],
+['Story','Tell the story of something that went badly but turned out well.','STORY'],
+['Story','Describe a moment you felt proud of a family member.','STORY'],
+['Story','Tell the story of how you got into the gym.','STORY'],
+['Story','Describe the hardest week you have had this year.','STORY'],
+['Describe','Describe your perfect productive day from start to finish.','EXPLAIN'],
+['Describe','Describe Birmingham to someone who has never been.','EXPLAIN'],
+['Describe','Describe the room you are in right now in vivid detail.','EXPLAIN'],
+['Describe','Describe your ideal job in five years.','EXPLAIN'],
+['Describe','Describe a book, film or series and why it is worth watching.','PREP'],
+['Pitch','Pitch an app idea in two minutes: the problem, the solution, who it is for.','PITCH'],
+['Pitch','Convince a friend to start going to the gym.','PITCH'],
+['Pitch','Pitch your own skills as if you were a product.','PITCH'],
+['Pitch','Persuade your team to automate a boring weekly task.','PITCH'],
+['Pitch','Convince someone to learn a second language.','PITCH'],
+];
+const SPEAK_FRAMES={
+ STAR:['Situation: set the scene in one or two sentences','Task: what you had to do','Action: what YOU did, step by step','Result: the outcome, with a number if you can'],
+ PREP:['Point: say your answer in one sentence','Reason: why you believe it','Example: a real example or story','Point: repeat your answer to finish strong'],
+ EXPLAIN:['What it is, in one plain sentence','Why it matters','An analogy or everyday comparison','A real example, then a one-line summary'],
+ STORY:['Set the scene: when, where, who','The problem or turning point','What happened, with one vivid detail','What you learned or how it changed you'],
+ PITCH:['The problem, made relatable','Your solution in one sentence','Why it works: one benefit and one proof','The call to action: what you want them to do'],
+};
+const SPEAK_TIPS=[
+ ['Pause instead of “um”','A one-second silence sounds confident; fillers sound nervous. When you feel an “um” coming, close your mouth and pause.'],
+ ['Slow down','Nerves speed you up. Aim for about 130–150 words a minute, and pause after key points so they land.'],
+ ['Lead with the point','Say your main answer in the first sentence, then support it. Listeners remember the first and last thing you say.'],
+ ['Finish on purpose','Plan your last sentence. Ending with “so yeah…” throws away a strong answer.'],
+ ['Listen back for one thing','Pick one habit per recording to fix (fillers, pace or endings). Fixing one at a time works better than trying everything.'],
+ ['Vary your voice','Change pace and volume on purpose. A flat voice loses attention even when the content is great.'],
+];
+/* ---------- word of the day + speaking practice ---------- */
+const dayNo=d=>Math.floor((new Date(d.getFullYear(),d.getMonth(),d.getDate())-new Date(2026,0,1))/864e5);
+const wordFor=d=>{const n=WORDS.length,i=((dayNo(d)*37)%n+n)%n;const[w,p,m,ex]=WORDS[i];return{w,p,m,ex}};
+const promptFor=(d,shift=0)=>{const n=SPEAK_PROMPTS.length,i=(((dayNo(d)*11+shift)%n)+n)%n;const[c,q,f]=SPEAK_PROMPTS[i];return{c,q,f}};
+const SPEAK_CHECKS=['Used today’s word','Few filler words (um, like)','Clear structure','Steady pace, with pauses','Strong ending'];
+const SPEAK_SECS=120,PREP_SECS=30;
+function sayWord(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=.9;speechSynthesis.speak(u)}catch(e){}}
+// recordings: IndexedDB, each encrypted with a random media key kept inside Keel's (lockable) data
+const RDB='keel-rec';
+function rdb(){return new Promise((res,rej)=>{const r=indexedDB.open(RDB,1);r.onupgradeneeded=()=>r.result.createObjectStore('rec',{keyPath:'id'});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function rtx(mode,fn){const db=await rdb();return new Promise((res,rej)=>{const tx=db.transaction('rec',mode),st=tx.objectStore('rec');let out;const r=fn(st);if(r)r.onsuccess=()=>{out=r.result};tx.oncomplete=()=>{db.close();res(out)};tx.onerror=()=>{db.close();rej(tx.error)}})}
+async function mediaKey(){if(!S.mk){const raw=crypto.getRandomValues(new Uint8Array(32));S.mk=b64e(raw);saveNow()}return crypto.subtle.importKey('raw',b64d(S.mk),'AES-GCM',false,['encrypt','decrypt'])}
+async function recPut(id,blob){const key=await mediaKey(),iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,await blob.arrayBuffer());
+ await rtx('readwrite',st=>st.put({id,iv,ct,type:blob.type,at:now()}));
+ try{if(navigator.storage&&navigator.storage.persist)await navigator.storage.persist()}catch(e){}}
+async function recGet(id){const r=await rtx('readonly',st=>st.get(id));if(!r||!S.mk)return null;try{const pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},await mediaKey(),r.ct);return new Blob([pt],{type:r.type})}catch(e){return null}}
+async function recStats(){try{const all=await rtx('readonly',st=>st.getAll())||[];return{n:all.length,bytes:all.reduce((a,x)=>a+(x.ct?x.ct.byteLength:0),0)}}catch(e){return{n:0,bytes:0}}}
+async function recDownload(id){const b=await recGet(id);if(!b){toast('That recording is no longer on this device');return}const x=S.speak.find(s=>s.id===id)||{},ext=/mp4/.test(b.type)?'m4a':/ogg/.test(b.type)?'ogg':'webm';
+ const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=`keel-speech-${x.at?key(new Date(x.at)):'recording'}-${(x.word||'').replace(/[^a-z]/gi,'')}.${ext}`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500);toast('Recording saved to your downloads')}
+let spShow=15;
+async function updRecStats(){const el=$('#recStats');if(!el)return;const s0=await recStats();let pers='';try{if(navigator.storage&&navigator.storage.persisted&&await navigator.storage.persisted())pers=' · protected from automatic clean-up'}catch(e){}
+ el.textContent=s0.n?`${plural(s0.n,'recording')} on this device, ${s0.bytes>1048576?(s0.bytes/1048576).toFixed(1)+' MB':Math.max(1,Math.round(s0.bytes/1024))+' KB'}${pers}. Recordings aren’t in backups: download any you want to keep elsewhere.`:''}
+async function recDel(id){try{await rtx('readwrite',st=>{st.delete(id)})}catch(e){}}
+async function recWipe(){try{await new Promise(r=>{const q=indexedDB.deleteDatabase(RDB);q.onsuccess=q.onerror=q.onblocked=()=>r()})}catch(e){}}
+
+let SP={phase:'idle',shift:0,t0:0,blob:null,url:'',secs:0,checks:[],conf:0,note:'',err:''},spRec=null,spStream=null,spChunks=[],spTimer=0;
+function spReset(){if(SP.url)URL.revokeObjectURL(SP.url);SP={phase:'idle',shift:SP.shift,t0:0,blob:null,url:'',secs:0,checks:[],conf:0,note:'',err:''}}
+function spStopStream(){try{spStream&&spStream.getTracks().forEach(t=>t.stop())}catch(e){}spStream=null}
+async function spMic(){if(!navigator.mediaDevices||!window.MediaRecorder){SP.err='This browser can’t record audio. Try Chrome.';return false}
+ try{spStream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}});return true}
+ catch(e){SP.err=e&&e.name==='NotAllowedError'?'Keel needs microphone access. Allow it in your browser’s site settings, then try again.':'Couldn’t reach the microphone. Is another app using it?';return false}}
+async function spBegin(prep){unlockAudio();SP.err='';if(!await spMic()){renderSpeak();return}
+ wake(true);if(prep){SP.phase='prep';SP.t0=now();renderSpeak();spLoop()}else spRecord()}
+function spRecord(){const types=['audio/webm;codecs=opus','audio/mp4','audio/webm','audio/ogg;codecs=opus'];const type=types.find(t=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t));
+ try{spRec=new MediaRecorder(spStream,type?{mimeType:type}:undefined)}catch(e){SP.err='Recording isn’t supported here.';spStopStream();renderSpeak();return}
+ spChunks=[];spRec.ondataavailable=e=>{if(e.data&&e.data.size)spChunks.push(e.data)};
+ spRec.onstop=()=>{spStopStream();wake(false);const blob=new Blob(spChunks,{type:spRec.mimeType||type||'audio/webm'});SP.secs=Math.min(SPEAK_SECS,Math.max(1,Math.round((now()-SP.t0)/1000)));
+  if(!blob.size){SP.err='Nothing was recorded. Check your microphone and try again.';SP.phase='idle';renderSpeak();return}
+  SP.blob=blob;SP.url=URL.createObjectURL(blob);SP.phase='review';renderSpeak()};
+ spRec.start(1000);SP.phase='rec';SP.t0=now();try{if(ac){const t=ac.currentTime,o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;g.gain.setValueAtTime(.25,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.3)}}catch(e){}
+ renderSpeak();spLoop()}
+function spStop(){if(spRec&&spRec.state!=='inactive'){try{spRec.stop()}catch(e){}}clearTimeout(spTimer)}
+function spCancel(){clearTimeout(spTimer);if(spRec&&spRec.state!=='inactive'){spRec.onstop=()=>{spStopStream()};try{spRec.stop()}catch(e){}}spStopStream();wake(false);spReset()}
+function spLoop(){clearTimeout(spTimer);if(SP.phase!=='prep'&&SP.phase!=='rec')return;
+ const el=(now()-SP.t0)/1000,lim=SP.phase==='prep'?PREP_SECS:SPEAK_SECS,left=Math.max(0,lim-el);
+ const b=$('#spBig'),r=$('#spRing');if(b)b.textContent=SP.phase==='prep'?Math.ceil(left):mmss(left*1000);if(r)r.style.strokeDashoffset=String(2*Math.PI*100*(1-left/lim));
+ if(left<=0){if(SP.phase==='prep'){spRecord();return}chime();spStop();return}
+ spTimer=setTimeout(spLoop,200)}
+function renderSpeak(){if(cur==='speak'){$('#view').innerHTML=vSpeak();updRecStats();if(SP.phase==='review'){const a=$('#spAudio');if(a)a.src=SP.url}}}
+async function spSave(){const W=wordFor(new Date()),P=promptFor(new Date(),SP.shift),id=uid(),at=now();
+ const e={id,at,word:W.w,prompt:P.q,cat:P.c,secs:SP.secs,checks:[...SP.checks],conf:SP.conf,note:SP.note.slice(0,500),rec:false,u:at};
+ try{await recPut(id,SP.blob);e.rec=true}catch(err){toast('Saved your review, but the recording couldn’t be stored')}
+ S.speak.push(e);save();spReset();render();toast('Practice saved. Listen back tomorrow and notice the difference.')}
+async function playOld(id,btn){const box=btn.closest('.sprow');const ex=box.querySelector('audio');if(ex){ex.remove();return}
+ const b=await recGet(id);if(!b){toast('That recording is no longer on this device');return}
+ const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(b);a.onended=()=>{};box.appendChild(a);a.play().catch(()=>{})}
+function spStreak(){let n=0,d=new Date();const has=k=>S.speak.some(x=>key(new Date(x.at))===k);if(!has(key(d)))d=addDays(d,-1);while(has(key(d))){n++;d=addDays(d,-1)}return n}
+
+function wordCard(){const W=wordFor(new Date()),done=S.speak.some(x=>key(new Date(x.at))===key()&&x.word===W.w);
+ return`<section class="card wcard"><div class="ch"><h2 class="grow">Word of the day</h2>${done?'<span class="pill ok">Practised ✓</span>':''}</div>
+ <div class="wrow"><div class="grow"><b class="ww">${esc(W.w)}</b> <span class="wp">${esc(W.p)}</span></div><button class="ibtn" data-a="sayW" aria-label="Hear it pronounced">${I.voice}</button></div>
+ <p class="wm">${esc(W.m)}</p><p class="wex">“${esc(W.ex)}”</p>
+ <button class="btn pri" data-a="go" data-v="speak" style="width:100%">${I.mic} ${done?'Practise again':'Use it: 2-minute speaking practice'}</button></section>`}
+function vSpeak(){const d=new Date(),W=wordFor(d),P=promptFor(d,SP.shift),F=SPEAK_FRAMES[P.f],C=2*Math.PI*100,st=spStreak();
+ const recent=[...S.speak].sort((a,b)=>b.at-a.at);
+ let main;
+ if(SP.phase==='idle')main=`<div class="spidle">${SP.err?`<p class="sperr">${esc(SP.err)}</p>`:''}
+   <button class="btn pri spb" data-a="spGo" data-p="1">${I.mic} Start: 30 s to prepare, then 2 min</button>
+   <button class="btn spb" data-a="spGo" data-p="0">Skip prep and record now</button>
+   <p class="small mute" style="text-align:center">Recording stops itself at 2:00. Your voice stays on this device${LK?', encrypted with your passcode':''}.</p></div>`;
+ else if(SP.phase==='prep'||SP.phase==='rec'){const rec=SP.phase==='rec';
+  main=`<div class="spring ${rec?'rec':''}"><svg viewBox="0 0 220 220"><circle cx="110" cy="110" r="100" class="trk"/><circle id="spRing" cx="110" cy="110" r="100" class="arc" style="stroke-dasharray:${C};stroke-dashoffset:0"/></svg>
+   <div class="spc"><span class="spst">${rec?'<i></i>Recording':'Prepare'}</span><b id="spBig">${rec?mmss(SPEAK_SECS*1000):PREP_SECS}</b><span class="small mute">${rec?'Use “'+esc(W.w)+'”':'Plan your first and last line'}</span></div></div>
+   <div class="row" style="justify-content:center;gap:10px">${rec?`<button class="btn pri" data-a="spStop">${I.stop} Stop and listen back</button>`:`<button class="btn pri" data-a="spNow">Start recording now</button>`}<button class="btn ghost" data-a="spCancel">Cancel</button></div>`}
+ else main=`<p class="spdone">${I.check} ${mmss(SP.secs*1000)} recorded. Listen back as if it were someone else.</p>
+   <audio id="spAudio" controls preload="metadata"></audio>
+   <div class="row" style="gap:6px;margin:8px 0 2px">${[1,1.25,1.5].map(r=>`<button class="chip sm" data-a="spRate" data-r="${r}">${r}×</button>`).join('')}<span class="small mute">Faster playback makes fillers easy to spot</span></div>
+   <p class="jq">How did it go?</p><div class="spchk">${SPEAK_CHECKS.map((c,i)=>`<button class="chip ${SP.checks.includes(c)?'on':''}" data-a="spChk" data-i="${i}" aria-pressed="${SP.checks.includes(c)}">${SP.checks.includes(c)?'✓ ':''}${esc(c)}</button>`).join('')}</div>
+   <p class="jq">Confidence</p><div class="spconf">${[1,2,3,4,5].map(n=>`<button class="${SP.conf>=n?'on':''}" data-a="spConf" data-n="${n}" aria-label="${n} out of 5">★</button>`).join('')}</div>
+   <input id="spNote" maxlength="500" placeholder="One thing to do better next time…" value="${esc(SP.note)}" style="margin-top:12px">
+   <div class="row end" style="margin-top:12px"><button class="btn ghost danger" data-a="spCancel">Discard</button><button class="btn" data-a="spRetry">Try again</button><button class="btn pri" data-a="spSave">Save</button></div>`;
+ return`<div class="cols"><div class="stack-g">
+ <section class="card wcard"><div class="wrow"><div class="grow"><span class="jq" style="margin:0">Today’s word</span><div><b class="ww">${esc(W.w)}</b> <span class="wp">${esc(W.p)}</span></div></div><button class="ibtn" data-a="sayW" aria-label="Hear it pronounced">${I.voice}</button></div>
+  <p class="wm">${esc(W.m)}</p><p class="wex">“${esc(W.ex)}”</p></section>
+ <section class="card spp"><div class="ch"><span class="pill">${esc(P.c)}</span><span class="grow"></span>${SP.phase==='idle'?`<button class="chip sm" data-a="spShuffle">↻ Different prompt</button>`:''}</div>
+  <p class="spq">${esc(P.q)}</p><p class="small mute">Use <b>${esc(W.w)}</b> at least once.</p>
+  <ol class="spf">${F.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></section>
+ <section class="card">${main}</section>
+ </div><div class="stack-g">
+ <section class="card"><div class="ch"><h2 class="grow">Your practice</h2><span class="small mute">${plural(S.speak.length,'session')}${st>1?` · ${st}-day streak`:''}</span></div>
+  ${recent.length?recent.slice(0,spShow).map(x=>`<div class="sprow"><div class="sph"><div class="grow"><b>${esc(x.word)}</b> <span class="small mute">${esc(fmtShort(x.at))} · ${mmss(x.secs*1000)}</span><div class="small mute spqq">${esc(x.prompt)}</div>
+   <div class="small">${'★'.repeat(x.conf)}<span class="mute">${'★'.repeat(5-x.conf)}</span> · ${x.checks.length}/5 checks${x.note?' · '+esc(x.note):''}</div></div>
+   ${x.rec?`<button class="ibtn" data-a="spPlay" data-id="${x.id}" aria-label="Play recording">${I.play}</button><button class="ibtn" data-a="spDl" data-id="${x.id}" aria-label="Download recording">${I.dl}</button>`:''}<button class="ibtn" data-a="spDel" data-id="${x.id}" aria-label="Delete">${I.trash}</button></div></div>`).join('')
+  :'<p class="empty">Your sessions appear here. The first one is always the hardest to listen to. That’s normal, and it gets easier fast.</p>'}
+  ${recent.length>spShow?`<button class="btn ghost" data-a="spMore" style="width:100%;margin-top:6px">Show ${Math.min(20,recent.length-spShow)} more</button>`:''}
+  ${recent.length?'<p class="small mute" id="recStats" style="margin-top:8px"></p>':''}</section>
+ <section class="card"><div class="ch"><h2>Speaking tips</h2></div>${SPEAK_TIPS.map(([h,b])=>`<details class="learn"><summary>${esc(h)}</summary><p>${esc(b)}</p></details>`).join('')}</section>
+ <section class="card"><div class="ch"><h2>Recent words</h2></div>${[...Array(7)].map((_,i)=>{const dd=addDays(d,-i),w=wordFor(dd),u=S.speak.some(x=>x.word===w.w);return`<div class="wold"><b>${esc(w.w)}</b> <span class="small mute">${esc(w.p)} · ${i?esc(fmtShort(dd.getTime())):'today'}${u?' · practised ✓':''}</span><div class="small">${esc(w.m)}</div></div>`}).join('')}</section>
+ </div></div>`}
 function vToday(){
  const t=new Date(),k=key(t);
  const due=S.habits.filter(h=>sched(h,t)||isDone(h,k));
@@ -575,6 +1045,7 @@ function vToday(){
   </section>
   <section class="card tswipe" id="taskCard">${taskCard()}</section></div>
   <div class="stack-g">
+  ${wordCard()}
   <section class="card"><div class="ch"><h2>How's today?</h2><button class="ibtn" data-a="go" data-v="journal" aria-label="Open journal">${I.right}</button></div>
    <div class="qmoods">${MOODS.map(m=>`<button class="mood ${j&&j.mood===m.v?'on':''}" style="--m:${m.c}" data-a="qmood" data-m="${m.v}" aria-pressed="${!!(j&&j.mood===m.v)}"><i></i>${m.n}</button>`).join('')}</div>
    <button class="btn" data-a="go" data-v="journal" style="width:100%">${I.journal} ${j&&j.text?'Continue today\'s entry':'Write today\'s entry'}</button>
@@ -642,33 +1113,125 @@ function vFocus(){
 }
 
 function jStreak(){let d=new Date(),n=0;if(!S.journal[key(d)])d=addDays(d,-1);while(S.journal[key(d)]){n++;d=addDays(d,-1)}return n}
+let jTab='write',jMonth=null,jFilt={star:false,mood:0,tag:''};
+const tagCol=n=>(S.jtags.find(t=>t.n===n)||{}).c||'#8a8f98';
+const moodOf=e=>e&&e.mood?MOODS[e.mood-1]:null;
+const words=t=>{t=(t||'').trim();return t?t.split(/\s+/).length:0};
+const entryWords=e=>words(e.text)+(e.qa||[]).reduce((a,x)=>a+words(x.a),0);
+const entryAll=e=>[(e.text||''),...(e.qa||[]).flatMap(x=>[x.q,x.a]),(e.grat||''),...(e.tags||[])].join(' ');
+const QCOL=['#7b6ef6','#0f9d8a','#ef6c35','#2f5bea','#e04f5f','#d99a00'];
+function readQA(){return $$('.qa').map(el=>({q:el.dataset.q,a:el.querySelector('textarea').value}))}
+function qaHTML(qa){return qa.map((x,i)=>`<div class="qa" data-q="${esc(x.q)}" style="--qc:${QCOL[i%QCOL.length]}"><div class="qh"><span class="qi">❝</span><b>${esc(x.q)}</b><button type="button" class="ibtn sm" data-a="qaSwap" data-i="${i}" aria-label="Different question">↻</button><button type="button" class="ibtn sm" data-a="qaDel" data-i="${i}" aria-label="Remove this question">${I.x}</button></div><textarea class="qaT" data-i="${i}" rows="2" placeholder="Write your answer…" aria-label="${esc(x.q)}"></textarea></div>`).join('')}
+function promptOfDay(k){let h=0;for(const ch of k)h=(h*31+ch.charCodeAt(0))>>>0;return PROMPTS[h%PROMPTS.length]}
 function vJournal(){
- const e=S.journal[curJ]||{},tk=key(),isT=curJ===tk;
- const cells=[...Array(30)].map((_,i)=>{const d=addDays(new Date(),i-29),x=S.journal[key(d)],m=x&&x.mood?MOODS[x.mood-1]:null;
-  return `<b title="${fmtDate(d,{day:'numeric',month:'short'})}${m?' · '+m.n:''}" ${m?`style="background:${m.c}"`:''}></b>`}).join('');
- return `<div class="cols"><section class="card">
-  <div class="jbar"><button class="ibtn" data-a="jprev" aria-label="Previous day">${I.left}</button><input type="date" id="jDate" value="${curJ}" max="${tk}" aria-label="Entry date">
-   <button class="ibtn" data-a="jnext" aria-label="Next day" ${isT?'disabled':''}>${I.right}</button>${isT?'':'<button class="chip" data-a="jtoday">Today</button>'}</div>
-  <h2 style="margin-bottom:12px">${fmtDate(fromKey(curJ),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</h2>
-  <div class="moods" role="group" aria-label="Mood">${MOODS.map(m=>`<button class="mood ${e.mood===m.v?'on':''}" style="--m:${m.c}" data-a="mood" data-m="${m.v}" aria-pressed="${e.mood===m.v}"><i></i>${m.n}</button>`).join('')}</div>
-  <div class="prompts">${PROMPTS.map(p=>`<button class="chip" data-a="prompt" data-p="${esc(p)}">${esc(p)}</button>`).join('')}</div>
-  <textarea id="jText" placeholder="How did the day go? Anything on your mind?" aria-label="Journal entry"></textarea>
-  <div class="jfoot"><span id="jCount">0 words</span><span>· Saves as you type</span><span class="sp"></span>${S.journal[curJ]?'<button class="btn ghost sm danger" data-a="delEntry">Delete entry</button>':''}</div>
- </section>
- <div class="stack-g"><section class="card"><div class="ch"><h2>Mood, last 30 days</h2><span class="mute small">${plural(jStreak(),'day')} writing streak</span></div>
-  <div class="mstrip">${cells}</div><div class="row small mute" style="gap:12px">${MOODS.map(m=>`<span><i class="md" style="--m:${m.c}"></i> ${m.n}</span>`).join('')}</div></section>
- <section class="card"><div class="ch"><h2>Entries</h2><span class="mute small">${Object.keys(S.journal).length} total</span></div>
-  <input type="search" id="jSearch" placeholder="Search your entries" aria-label="Search entries"><div id="jList" style="margin-top:8px"></div></section></div></div>`;
-}
+ const tabs=`<div class="jtabs" role="tablist">${[['write','Write'],['entries','Entries'],['insights','Insights']].map(([v,n])=>`<button role="tab" class="${jTab===v?'on':''}" aria-selected="${jTab===v}" data-a="jtab" data-t="${v}">${n}</button>`).join('')}</div>`;
+ return tabs+(jTab==='entries'?vJEntries():jTab==='insights'?vJInsights():vJWrite())}
+function vJWrite(){
+ const e=S.journal[curJ]||{},tk=key(),isT=curJ===tk,m=moodOf(e),tags=e.tags||[],d=fromKey(curJ),st=jStreak();
+ const allTags=[...S.jtags.map(t=>t.n),...tags.filter(t=>!S.jtags.some(x=>x.n===t))];
+ return `<section class="card jpage" style="--m:${m?m.c:'var(--acc)'}">
+  <div class="jhead">
+   <button class="ibtn" data-a="jprev" aria-label="Previous day">${I.left}</button>
+   <label class="jdate"><span class="jwd">${isT?'Today':d.toLocaleDateString(undefined,{weekday:'long'})}</span><b>${fmtDate(d,{day:'numeric',month:'long',year:d.getFullYear()!==new Date().getFullYear()?'numeric':undefined})}</b>
+    <input type="date" id="jDate" value="${curJ}" max="${tk}" aria-label="Pick a date"></label>
+   <button class="ibtn" data-a="jnext" aria-label="Next day" ${isT?'disabled':''}>${I.right}</button>
+   <button class="ibtn jstar ${e.star?'on':''}" data-a="jstar" aria-pressed="${!!e.star}" aria-label="${e.star?'Remove from favourites':'Add to favourites'}">${e.star?'★':'☆'}</button>
+  </div>
+  <div class="jmeta">${isT?'':'<button class="chip sm" data-a="jtoday">Back to today</button>'}${st>1?`<span class="jpill">🔥 ${st}-day streak</span>`:''}</div>
+  <p class="jq">How was ${isT?'today':'this day'}?</p>
+  <div class="moods" role="group" aria-label="Mood">${MOODS.map(x=>`<button class="mood ${e.mood===x.v?'on':''}" style="--mc:${x.c}" data-a="mood" data-m="${x.v}" aria-pressed="${e.mood===x.v}" aria-label="${x.n}"><span class="em">${x.e}</span><small>${x.n}</small></button>`).join('')}</div>
+  <p class="jq">What filled your day?</p>
+  <div class="jtags">${allTags.map(n=>{const on=tags.includes(n);return`<button class="jtag ${on?'on':''}" style="--tc:${tagCol(n)}" data-a="jtag" data-n="${esc(n)}" aria-pressed="${on}"><i></i>${esc(n)}</button>`}).join('')}<button class="jtag add" data-a="jtagEdit" aria-label="Add or edit tags">+ Tag</button></div>
+  <div class="jwrite">
+   <div class="jfs-head"><span>${esc(fmtDate(d,{weekday:'long',day:'numeric',month:'long'}))}</span><span class="sp"></span><span id="jCount2" class="small mute"></span><button class="btn sm pri" data-a="jfull">Done</button></div>
+   <textarea id="jText" data-k="${curJ}" placeholder="${esc(promptOfDay(curJ))}" aria-label="Journal entry"></textarea>
+   <div id="qaList">${qaHTML(e.qa||[])}</div>
+   <div class="jtools"><button class="chip sm" data-a="prompt">✨ Add a prompt</button><button class="chip sm" data-a="jfull">⤢ Focus mode</button><span class="sp"></span><span id="jCount" class="small mute">0 words</span></div>
+  </div>
+  <label class="jgrat"><span>🙏</span><input id="jGrat" maxlength="300" placeholder="One thing I'm grateful for…" aria-label="Grateful for" value="${esc(e.grat||'')}"></label>
+  <div class="jfoot"><span class="small mute">Saves as you type</span><span class="sp"></span>${S.journal[curJ]?'<button class="btn ghost sm danger" data-a="delEntry">Delete entry</button>':''}</div>
+ </section>`}
+function monthGrid(){const base=jMonth?fromKey(jMonth):new Date();const y=base.getFullYear(),mo=base.getMonth(),first=new Date(y,mo,1),n=new Date(y,mo+1,0).getDate(),tk=key();
+ const lead=(first.getDay()+6)%7;let cells='';for(let i=0;i<lead;i++)cells+='<span></span>';
+ for(let dd=1;dd<=n;dd++){const k=key(new Date(y,mo,dd)),e=S.journal[k],m=moodOf(e),fut=k>tk;
+  cells+=`<button class="cday ${k===tk?'td':''} ${e?'has':''} ${k===curJ?'cur':''}" ${fut?'disabled':''} data-a="openJ" data-k="${k}" ${m?`style="--m:${m.c}"`:''} aria-label="${fmtDate(new Date(y,mo,dd))}${m?', '+m.n:''}${e?'':' (no entry)'}">${dd}${e&&e.star?'<i>★</i>':''}</button>`}
+ const nextOk=new Date(y,mo+1,1)<=new Date();
+ return`<section class="card"><div class="ch"><button class="ibtn" data-a="jmon" data-d="-1" aria-label="Previous month">${I.left}</button><h2 class="grow" style="text-align:center">${first.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</h2><button class="ibtn" data-a="jmon" data-d="1" aria-label="Next month" ${nextOk?'':'disabled'}>${I.right}</button></div>
+ <div class="cal"><b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>${cells}</div>
+ <div class="row small mute" style="gap:10px;margin-top:10px;justify-content:center">${MOODS.map(x=>`<span><i class="md" style="--m:${x.c}"></i>${x.n}</span>`).join('')}</div></section>`}
+function vJEntries(){const used=[...new Set(Object.values(S.journal).flatMap(e=>e.tags||[]))];
+ return`<div class="cols"><div class="stack-g">${monthGrid()}</div><section class="card"><div class="ch"><h2 class="grow">Entries</h2><span class="mute small">${Object.keys(S.journal).length} total</span><button class="chip sm" data-a="jexport" title="Save your journal as a readable document">Export</button></div>
+ <input type="search" id="jSearch" placeholder="Search words, tags or gratitude" aria-label="Search entries">
+ <div class="jfilt"><button class="chip sm ${jFilt.star?'on':''}" data-a="jf" data-f="star">★ Favourites</button>${MOODS.map(x=>`<button class="chip sm ${jFilt.mood===x.v?'on':''}" data-a="jf" data-f="mood" data-v="${x.v}" aria-label="${x.n} days">${x.e}</button>`).join('')}${used.map(n=>`<button class="chip sm ${jFilt.tag===n?'on':''}" data-a="jf" data-f="tag" data-v="${esc(n)}"><i class="md" style="--m:${tagCol(n)}"></i>${esc(n)}</button>`).join('')}</div>
+ <div id="jList" style="margin-top:6px"></div></section></div>`}
+function hl(text,q){let t=esc(text);if(!q)return t;const r=new RegExp(esc(q).replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');return t.replace(r,x=>`<mark>${x}</mark>`)}
+function snippet(t,q){t=t||'';if(!q)return t.slice(0,200);const i=t.toLowerCase().indexOf(q);if(i<0)return t.slice(0,200);const s0=Math.max(0,i-60);return(s0?'…':'')+t.slice(s0,s0+200)}
 function renderJList(){const el=$('#jList');if(!el)return;const q=($('#jSearch')?.value||'').trim().toLowerCase();
- const ks=Object.keys(S.journal).sort().reverse().filter(k=>!q||(S.journal[k].text||'').toLowerCase().includes(q));
- el.innerHTML=ks.length?ks.slice(0,jLimit).map(k=>{const e=S.journal[k],m=e.mood?MOODS[e.mood-1]:null,d=fromKey(k);
-  return `<button class="jent ${k===curJ?'cur':''}" data-a="openJ" data-k="${k}"><span class="jd"><b>${d.getDate()}</b>${d.toLocaleDateString(undefined,{month:'short'})}</span>
-  <span class="jb"><span class="jt">${d.toLocaleDateString(undefined,{weekday:'long'})}${d.getFullYear()!==new Date().getFullYear()?' '+d.getFullYear():''}${m?`<i class="md" style="--m:${m.c}"></i>${m.n}`:''}</span><span class="jx">${esc((e.text||'').slice(0,220))||'<span class="mute">Mood only</span>'}</span></span></button>`}).join('')
-  :`<p class="empty">${q?'No entries match that search.':'Your entries will appear here.'}</p>`;
+ const ks=Object.keys(S.journal).sort().reverse().filter(k=>{const e=S.journal[k];
+  if(jFilt.star&&!e.star)return false;if(jFilt.mood&&e.mood!==jFilt.mood)return false;if(jFilt.tag&&!(e.tags||[]).includes(jFilt.tag))return false;
+  return!q||entryAll(e).toLowerCase().includes(q)});
+ let html='',lastM='';
+ for(const k of ks.slice(0,jLimit)){const e=S.journal[k],m=moodOf(e),d=fromKey(k),mk=k.slice(0,7);
+  if(mk!==lastM){lastM=mk;const cnt=ks.filter(x=>x.startsWith(mk)).length;html+=`<h3 class="jmh">${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}<span>${plural(cnt,'entry','entries')}</span></h3>`}
+  html+=`<button class="jent ${k===curJ?'cur':''}" data-a="openJ" data-k="${k}" style="--m:${m?m.c:'var(--line)'}"><span class="jd"><b>${d.getDate()}</b>${d.toLocaleDateString(undefined,{weekday:'short'})}</span>
+  <span class="jb"><span class="jt">${m?`<span class="em">${m.e}</span>${m.n}`:''}${e.star?'<span class="st">★</span>':''}${(e.tags||[]).map(n=>`<span class="tg" style="--tc:${tagCol(n)}">${esc(n)}</span>`).join('')}</span>
+  <span class="jx">${(()=>{const qa=(e.qa||[]).filter(x=>x.a.trim()),has=t=>!!q&&(t||'').toLowerCase().includes(q),qaS=x=>`<em class="qx">${hl(x.q,q)}</em> ${hl(snippet(x.a,q),q)}`,gS=()=>`🙏 ${hl(e.grat,q)}`;
+   if(q){if(has(e.text))return hl(snippet(e.text,q),q);const hq=qa.find(x=>has(x.q+' '+x.a));if(hq)return qaS(hq);if(has(e.grat))return gS()}
+   if(e.text)return hl(snippet(e.text,q),q);if(qa[0])return qaS(qa[0]);return e.grat?gS():'<span class="mute">No words written</span>'})()}</span></span></button>`}
+ el.innerHTML=ks.length?html:`<p class="empty">${q||jFilt.star||jFilt.mood||jFilt.tag?'Nothing matches. Try clearing the filters.':'Your entries will appear here.'}</p>`;
  if(ks.length>jLimit)el.innerHTML+=`<button class="btn ghost" data-a="jmore" style="width:100%;margin-top:8px">Show ${Math.min(60,ks.length-jLimit)} more</button>`}
-function setEntry(k,patch){const e={...(S.journal[k]||{}),...patch,u:now()};if(!e.text&&!e.mood){if(S.journal[k]){delete S.journal[k];S.deleted['j:'+k]=now()}}else S.journal[k]=e;save()}
-function updCount(){const t=($('#jText')?.value||'').trim();const n=t?t.split(/\s+/).length:0;const c=$('#jCount');if(c)c.textContent=plural(n,'word')}
+function vJInsights(){const E=Object.entries(S.journal),tk=key(),mk=tk.slice(0,7);
+ const withMood=E.filter(([,e])=>e.mood),avg=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
+ const overall=avg(withMood.map(([,e])=>e.mood)),thisM=E.filter(([k])=>k.startsWith(mk)),mAvg=avg(thisM.filter(([,e])=>e.mood).map(([,e])=>e.mood));
+ const totalW=E.reduce((a,[,e])=>a+entryWords(e),0);
+ const mName=v=>v?MOODS[Math.min(4,Math.max(0,Math.round(v)-1))]:null;
+ // weekly trend, last 8 weeks
+ const ws=d=>{const x=new Date(d);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+ const weeks=[...Array(8)].map((_,i)=>{const s0=addDays(ws(new Date()),-7*(7-i)),ks=[...Array(7)].map((_,j)=>key(addDays(s0,j)));const v=avg(ks.map(k=>S.journal[k]&&S.journal[k].mood).filter(Boolean));return{s0,v}});
+ // tags vs mood
+ const tagStats={};for(const[,e]of withMood)for(const t of(e.tags||[]))(tagStats[t]=tagStats[t]||[]).push(e.mood);
+ const tl=Object.entries(tagStats).filter(([,a])=>a.length>=2).map(([n,a])=>({n,v:avg(a),c:a.length})).sort((a,b)=>b.v-a.v);
+ const best=tl.find(t=>t.c>=3&&t.v>=overall+.3),worst=[...tl].reverse().find(t=>t.c>=3&&t.v<=overall-.3);
+ // on this day
+ const back=[[1,'1 month ago'],[3,'3 months ago'],[6,'6 months ago'],[12,'1 year ago']].map(([n,l])=>{const d=new Date();d.setMonth(d.getMonth()-n);return{k:key(d),l}}).filter(x=>S.journal[x.k]);
+ const grats=E.filter(([,e])=>e.grat).sort((a,b)=>b[0]<a[0]?-1:1).slice(0,6);
+ if(!E.length)return`<section class="card"><p class="empty">Write a few entries with a mood and some tags, and patterns will show up here: what lifts your mood, how your weeks are trending, and what you wrote on this day in the past.</p></section>`;
+ return`<div class="cols"><div class="stack-g">
+ <div class="stats jst"><div class="stat"><b>${jStreak()}</b><span>Day streak</span></div><div class="stat"><b>${thisM.length}</b><span>This month</span></div><div class="stat"><b>${mAvg?mName(mAvg).e:'–'}</b><span>Avg mood this month</span></div><div class="stat"><b>${totalW>999?(totalW/1000).toFixed(1)+'k':totalW}</b><span>Words written</span></div></div>
+ <section class="card"><div class="ch"><h2>Mood by week</h2><span class="small mute">last 8 weeks</span></div>
+  <div class="wbars">${weeks.map(w=>{const mm=mName(w.v);return`<div><i style="height:${w.v?Math.max(8,w.v/5*100):4}%;${mm?`background:${mm.c}`:''}" title="${w.v?w.v.toFixed(1):'no mood logged'}"></i><span>${w.s0.getDate()}/${w.s0.getMonth()+1}</span></div>`}).join('')}</div></section>
+ <section class="card"><div class="ch"><h2>What affects your mood</h2></div>
+  ${best?`<p class="jins up">On <b>${esc(best.n)}</b> days your mood averages <b>${mName(best.v).n.toLowerCase()}</b>, noticeably better than usual. Worth protecting.</p>`:''}
+  ${worst?`<p class="jins dn"><b>${esc(worst.n)}</b> days tend to be harder than usual. Worth noticing what about them drains you.</p>`:''}
+  ${tl.length?`<div class="tbars">${tl.map(t=>{const mm=mName(t.v);return`<div class="tb"><span class="n"><i class="md" style="--m:${tagCol(t.n)}"></i>${esc(t.n)}</span><span class="tbar"><i style="width:${t.v/5*100}%;background:${mm.c}"></i></span><span class="v">${mm.e}</span></div>`}).join('')}</div><p class="small mute" style="margin-top:8px">Average mood on days with each tag (tags used at least twice with a mood).</p>`
+  :`<p class="mute">Tag your entries and pick a mood, and after a couple of weeks this shows which parts of your life lift you up and which drag you down.</p>`}</section>
+ </div><div class="stack-g">
+ ${back.length?`<section class="card"><div class="ch"><h2>On this day</h2></div>${back.map(x=>{const e=S.journal[x.k],m=moodOf(e);return`<button class="jent" data-a="openJ" data-k="${x.k}" style="--m:${m?m.c:'var(--line)'}"><span class="jb"><span class="jt">${esc(x.l)}${m?` · <span class="em">${m.e}</span>${m.n}`:''}</span><span class="jx">${esc((e.text||e.grat||'').slice(0,160))}</span></span></button>`}).join('')}</section>`:''}
+ <section class="card"><div class="ch"><h2>Gratitude</h2><span class="small mute">${E.filter(([,e])=>e.grat).length} saved</span></div>
+  ${grats.length?`<ul class="glist">${grats.map(([k,e])=>`<li><span>${esc(e.grat)}</span><small>${fmtDate(fromKey(k),{day:'numeric',month:'short'})}</small></li>`).join('')}</ul>`:'<p class="mute">Fill in “One thing I’m grateful for” when you write. Re-reading these on a bad day helps more than you’d think.</p>'}</section>
+ </div></div>`}
+function tagDlg(){
+ openDlg(`<h2>Tags</h2><p class="mute small" style="margin-bottom:12px">Tags show what filled your day, so Insights can spot what lifts or drains you.</p>
+ <div id="tagList">${S.jtags.map((t,i)=>`<div class="trow"><i class="md" style="--m:${t.c}"></i><span class="grow">${esc(t.n)}</span><button type="button" class="ibtn" data-a="tagDel" data-i="${i}" aria-label="Remove ${esc(t.n)}">${I.x}</button></div>`).join('')}</div>
+ <label class="fld" style="margin-top:12px"><span>New tag</span><input name="n" maxlength="24" placeholder="e.g. Coding, Masjid, Date night" autocomplete="off"></label>
+ <div class="swatches" role="radiogroup" aria-label="Colour">${COLORS.map((c,i)=>`<label><input type="radio" name="c" value="${c}" ${i===0?'checked':''}><i style="background:${c}"></i></label>`).join('')}</div>
+ <p class="err" id="dErr"></p><div class="row end"><button type="button" class="btn ghost" data-a="close">Done</button><button class="btn pri">Add tag</button></div>`,
+ fd=>{const n=(fd.get('n')||'').trim().slice(0,24);if(!n){$('#dErr').textContent='Type a name for the tag.';return}
+  if(S.jtags.some(t=>t.n.toLowerCase()===n.toLowerCase())){$('#dErr').textContent='You already have that tag.';return}
+  S.jtags.push({n,c:okCol(fd.get('c'))});const e=S.journal[curJ]||{};setEntry(curJ,{tags:[...(e.tags||[]),n],text:$('#jText')?$('#jText').value:(e.text||'')});closeDlg();render();toast(`Added “${n}”`)})}
+function autoGrow(){const t=$('#jText');if(!t||document.body.classList.contains('jfull'))return;t.style.height='auto';t.style.height=Math.max(200,t.scrollHeight+4)+'px';$$('.qaT').forEach(growQ)}
+function growQ(t){t.style.height='auto';t.style.height=Math.max(56,t.scrollHeight+2)+'px'}
+function renderQA(focusI){const el=$('#qaList');if(!el)return;const qa=(S.journal[curJ]||{}).qa||[];el.innerHTML=qaHTML(qa);$$('.qaT').forEach((t,i)=>{t.value=qa[i].a;growQ(t)});updCount();
+ if(focusI!=null){const t=$$('.qaT')[focusI];if(t){t.focus();t.scrollIntoView({block:'center',behavior:'smooth'})}}}
+function exportJournal(){const ks=Object.keys(S.journal).sort();if(!ks.length){toast('No entries to export yet');return}
+ const go_=()=>{let md='# My Keel journal\n\nExported '+fmtDate(new Date(),{day:'numeric',month:'long',year:'numeric'})+'\n';
+  for(const k of ks){const e=S.journal[k],m=moodOf(e);md+=`\n---\n\n## ${fmtDate(fromKey(k),{weekday:'long',day:'numeric',month:'long',year:'numeric'})}${e.star?' ★':''}\n\n`;
+   const meta=[];if(m)meta.push(`Mood: ${m.e} ${m.n}`);if(e.tags&&e.tags.length)meta.push('Tags: '+e.tags.join(', '));if(meta.length)md+=meta.join(' · ')+'\n\n';
+   if(e.text)md+=e.text.trim()+'\n\n';for(const x of(e.qa||[]))if(x.a.trim())md+=`**${x.q}**\n${x.a.trim()}\n\n`;if(e.grat)md+=`🙏 Grateful for: ${e.grat}\n\n`}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([md],{type:'text/markdown'}));a.download=`keel-journal-${key()}.md`;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1000);toast('Journal saved to your downloads')};
+ if(LK)confirmBox('Export as readable text?','This file is NOT encrypted, so anyone who opens it can read your journal. Keep it somewhere private, and never upload it to GitHub.','Export',false).then(ok=>ok&&go_());else go_()}
+function setEntry(k,patch){const e={...(S.journal[k]||{}),...patch,u:now()};if(!e.text&&!e.mood&&!(e.tags&&e.tags.length)&&!e.grat&&!e.star&&!(e.qa&&e.qa.length)){if(S.journal[k]){delete S.journal[k];S.deleted['j:'+k]=now()}}else S.journal[k]=e;save()}
+function updCount(){const n=words($('#jText')?.value)+$$('.qaT').reduce((a,t)=>a+words(t.value),0);for(const id of['#jCount','#jCount2']){const c=$(id);if(c)c.textContent=plural(n,'word')}autoGrow()}
 
 function vSince(){
  if(!S.counters.length)return `<div class="card emptybig"><h2>What are you quitting?</h2><p class="mute">Start a counter for a habit you want to break. It ticks up every second and keeps your best run when you reset.</p>
@@ -697,15 +1260,16 @@ function updCounters(){for(const c of S.counters){const e=elapsed(c),p=split(e),
 /* ---------- render ---------- */
 function greet(){const h=new Date().getHours();return h<5?'Late night':h<12?'Good morning':h<18?'Good afternoon':'Good evening'}
 function render(){
- $$('#nav button[data-v]').forEach(b=>{const on=b.dataset.v===cur;b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
+ $$('#nav button[data-v]').forEach(b=>{const on=b.dataset.v===(cur==='speak'?'today':cur);b.classList.toggle('on',on);on?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current')});
  $('#lockTop').hidden=!LK;
  $('#title').innerHTML=cur==='today'?`<span class="sub">${greet()}</span>${fmtDate(new Date())}`:VIEWS[cur].t;
- const fn={today:vToday,habits:vHabits,focus:vFocus,journal:vJournal,since:vSince}[cur];
+ if($('#jText'))flushJournal();
+ const fn={today:vToday,habits:vHabits,focus:vFocus,journal:vJournal,since:vSince,speak:vSpeak}[cur];
  $('#view').innerHTML=fn();
- if(cur==='journal'){$('#jText').value=(S.journal[curJ]||{}).text||'';updCount();renderJList()}
- updTimer();updCounters();
+ if(cur==='journal'){const t=$('#jText');if(t){t.value=(S.journal[curJ]||{}).text||'';const qa=(S.journal[curJ]||{}).qa||[];$$('.qaT').forEach((x,i)=>x.value=qa[i]?qa[i].a:'');updCount()}renderJList()}
+ updTimer();updCounters();if(cur==='speak')updRecStats();
 }
-function go(v){if(!VIEWS[v])v='today';cur=v;if(locked)return;try{localStorage.setItem(VSTORE,v)}catch(e){}
+function go(v){if(!VIEWS[v])v='today';if(cur==='speak'&&v!=='speak'&&(SP.phase==='prep'||SP.phase==='rec'))spCancel();if(cur==='journal'&&v!=='journal'){flushJournal();document.body.classList.remove('jfull')}if(v==='journal'&&cur!=='journal')jTab='write';cur=v;if(locked)return;try{localStorage.setItem(VSTORE,v)}catch(e){}
  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);render();window.scrollTo(0,0)}
 
 /* ---------- dialogs & toast ---------- */
@@ -785,7 +1349,7 @@ const backupName=()=>`keel-backup-${key()}.json`;
 /* ---------- passcode lock ---------- */
 function showLock(){document.body.classList.add('locked');$('#lock').hidden=false;$('#lockErr').textContent='';const i=$('#lockIn');i.value='';setTimeout(()=>i.focus(),50)}
 function hideLock(){document.body.classList.remove('locked');$('#lock').hidden=true}
-async function lockApp(){if(!LK||locked)return;flushJournal();saveNow();await writing;
+async function lockApp(){if(!LK||locked)return;if(SP.phase!=='idle')spCancel();flushJournal();saveNow();await writing;
  locked=true;LK=null;LSALT=null;S=blank();undoSnap=null;if(dlg.open){onCancel=null;dlg.close()}
  $('#view').innerHTML='';$('#toast').classList.remove('show');wake(false);document.title='Keel';showLock()}
 async function unlock(pass){const err=$('#lockErr'),btn=$('#lockGo');
@@ -851,7 +1415,7 @@ const A={
  settings:()=>settingsDlg(),
  lockNow:()=>lockApp(),lockSetup:()=>lockSetupDlg(),lockChange:()=>lockChangeDlg(),lockOff:()=>lockOffDlg(),
  forgot:async()=>{if(!await confirmBox('Erase Keel and start over?',"Without the passcode the data on this device can't be decrypted, so the only way forward is to delete it. If your other device still has your data, you can send a backup from it afterwards.",'Erase and start over',true))return;
-  try{localStorage.removeItem(STORE)}catch(e){}LK=null;LSALT=null;locked=false;S=blank();hideLock();applyTheme();go(cur);toast('Keel was reset.')},
+  try{localStorage.removeItem(STORE)}catch(e){}recWipe();LK=null;LSALT=null;locked=false;S=blank();hideLock();applyTheme();go(cur);toast('Keel was reset.')},
  close:()=>{const c=closeDlg();c&&c()},
  tog:b=>toggleHabit(b.dataset.id,b.dataset.k),
  newHabit:()=>habitDlg(),editHabit:b=>habitDlg(b.dataset.id),
@@ -873,13 +1437,27 @@ const A={
  tlenc:()=>{const m=T.mode,[lo,hi]=LIM[m];openDlg(`<h2>${MODE[m].n} length</h2><label class="fld"><span>Minutes (${lo}–${hi})</span><input type="number" name="n" id="lenIn" min="${lo}" max="${hi}" step="1" value="${S.focus[m]}" inputmode="numeric" required></label>
   <p class="err" id="dErr"></p><div class="row end"><button type="button" class="btn ghost" data-a="close">Cancel</button><button class="btn pri">Set</button></div>`,
   fd=>{const n=Math.round(+fd.get('n'));if(!Number.isFinite(n)||n<lo||n>hi){$('#dErr').textContent=`Enter a number from ${lo} to ${hi}.`;return}closeDlg();setLen(n)});setTimeout(()=>{const i=$('#lenIn');i&&(i.focus(),i.select())},50)},tskip:()=>tSkip(),tmode:async b=>{const m=b.dataset.m;if(m===T.mode)return;if(T.running&&!await confirmBox('Stop the running timer?','Switching mode resets the current countdown.','Switch',false))return;tMode(m)},
- jprev:()=>{curJ=key(addDays(fromKey(curJ),-1));render()},
- jnext:()=>{const n=key(addDays(fromKey(curJ),1));if(n<=key()){curJ=n;render()}},
- jtoday:()=>{curJ=key();render()},
+ jprev:()=>{flushJournal();curJ=key(addDays(fromKey(curJ),-1));render()},
+ jnext:()=>{flushJournal();const n=key(addDays(fromKey(curJ),1));if(n<=key()){curJ=n;render()}},
+ jtoday:()=>{flushJournal();curJ=key();render()},
  jmore:()=>{jLimit+=60;renderJList()},
- openJ:b=>{curJ=b.dataset.k;render();window.scrollTo({top:0,behavior:'smooth'})},
- mood:b=>{const m=+b.dataset.m,e=S.journal[curJ]||{};setEntry(curJ,{mood:e.mood===m?0:m,text:$('#jText').value});render()},
- prompt:b=>{const ta=$('#jText'),v=ta.value,ins=(v&&!v.endsWith('\n')?'\n\n':'')+b.dataset.p+'\n';ta.value=v+ins;ta.focus();ta.selectionStart=ta.selectionEnd=ta.value.length;setEntry(curJ,{text:ta.value});updCount()},
+ openJ:b=>{curJ=b.dataset.k;jTab='write';render();window.scrollTo({top:0,behavior:'smooth'})},
+ jtab:b=>{flushJournal();jTab=b.dataset.t;if(jTab==='entries')jMonth=curJ.slice(0,7)+'-01';document.body.classList.remove('jfull');render()},
+ jmon:b=>{const d=jMonth?fromKey(jMonth):new Date();jMonth=key(new Date(d.getFullYear(),d.getMonth()+(+b.dataset.d),1));render()},
+ jf:b=>{const f=b.dataset.f;if(f==='star')jFilt.star=!jFilt.star;else if(f==='mood')jFilt.mood=jFilt.mood===+b.dataset.v?0:+b.dataset.v;else jFilt.tag=jFilt.tag===b.dataset.v?'':b.dataset.v;jLimit=60;
+  $$('.jfilt .chip').forEach(c=>{const ff=c.dataset.f;c.classList.toggle('on',ff==='star'?jFilt.star:ff==='mood'?jFilt.mood===+c.dataset.v:jFilt.tag===c.dataset.v)});renderJList()},
+ jstar:()=>{const e=S.journal[curJ]||{};setEntry(curJ,{star:!e.star,text:$('#jText').value});render();toast(!e.star?'Added to favourites':'Removed from favourites')},
+ jtag:b=>{const n=b.dataset.n,e=S.journal[curJ]||{},t=e.tags||[],on=t.includes(n);setEntry(curJ,{tags:on?t.filter(x=>x!==n):[...t,n],text:$('#jText').value});
+  b.classList.toggle('on',!on);b.setAttribute('aria-pressed',String(!on))},
+ jtagEdit:()=>{flushJournal();tagDlg()},
+ tagDel:b=>{const i=+b.dataset.i,t=S.jtags[i];if(!t)return;S.jtags.splice(i,1);save();b.closest('.trow').remove();render()},
+ jfull:()=>{const on=document.body.classList.toggle('jfull');const t=$('#jText');if(t){if(on){t.style.height='';t.focus()}else autoGrow()}},
+ mood:b=>{const m=+b.dataset.m,e=S.journal[curJ]||{};setEntry(curJ,{mood:e.mood===m?0:m,text:$('#jText').value,grat:$('#jGrat').value});render()},
+ prompt:()=>{const qa=readQA(),used=new Set(qa.map(x=>x.q)),left=PROMPTS.filter(p=>!used.has(p)&&!$('#jText').value.includes(p));if(!left.length){toast('You’ve used every prompt for this day');return}
+  const q=left[Math.floor(Math.random()*left.length)];qa.push({q,a:''});setEntry(curJ,{qa,text:$('#jText').value});renderQA(qa.length-1)},
+ qaDel:async b=>{const i=+b.dataset.i,qa=readQA();if(qa[i].a.trim()&&!await confirmBox('Remove this question?','Your answer to it will be deleted.','Remove',true))return;qa.splice(i,1);setEntry(curJ,{qa,text:$('#jText').value});renderQA()},
+ qaSwap:b=>{const i=+b.dataset.i,qa=readQA(),used=new Set(qa.map(x=>x.q)),left=PROMPTS.filter(p=>!used.has(p));if(!left.length)return;qa[i].q=left[Math.floor(Math.random()*left.length)];setEntry(curJ,{qa,text:$('#jText').value});renderQA(i)},
+ jexport:()=>exportJournal(),
  delEntry:async()=>{if(!await confirmBox('Delete this entry?',fmtDate(fromKey(curJ))+' will be removed.','Delete',true))return;snap();delete S.journal[curJ];S.deleted['j:'+curJ]=now();save();render();toast('Entry deleted','Undo',undo)},
  newCounter:()=>counterDlg(),editCounter:b=>counterDlg(b.dataset.id),quickCounter:b=>counterDlg(null,b.dataset.n),
  resetCounter:b=>resetDlg(b.dataset.id),
@@ -891,8 +1469,16 @@ const A={
  shareBk:async()=>{try{await navigator.share({files:[new File([await backupBlob()],backupName(),{type:'application/json'})],title:'Keel backup'});S.lastExport=now();save()}catch(e){}},
  notif:async()=>{try{await Notification.requestPermission()}catch(e){}closeDlg();settingsDlg()},
  install:async()=>{if(!installEvt)return;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;closeDlg()},
- wipe:async()=>{closeDlg();if(!await confirmBox('Erase everything?','All habits, journal entries, counters, tasks and focus history on this device will be deleted. Export a backup first if you might want them.','Erase all',true))return;
-  snap();const th=S.theme;S=blank();S.theme=th;save();saveNow();render();toast('All data erased','Undo',undo)}
+ sayW:()=>sayWord(wordFor(new Date()).w),
+ spGo:b=>spBegin(b.dataset.p==='1'),spNow:()=>{clearTimeout(spTimer);spRecord()},spStop:()=>spStop(),spCancel:()=>{spCancel();renderSpeak()},
+ spRetry:()=>{spReset();spBegin(false)},spSave:()=>spSave(),spShuffle:()=>{SP.shift++;renderSpeak()},
+ spChk:b=>{const c=SPEAK_CHECKS[+b.dataset.i];SP.checks=SP.checks.includes(c)?SP.checks.filter(x=>x!==c):[...SP.checks,c];const on=SP.checks.includes(c);b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.textContent=(on?'✓ ':'')+c},
+ spConf:b=>{SP.conf=+b.dataset.n;$$('.spconf button').forEach((x,i)=>x.classList.toggle('on',i<SP.conf))},
+ spRate:b=>{const a=$('#spAudio');if(a){a.playbackRate=+b.dataset.r;a.play().catch(()=>{})}},
+ spPlay:b=>playOld(b.dataset.id,b),spDl:b=>recDownload(b.dataset.id),spMore:()=>{spShow+=20;renderSpeak()},
+ spDel:async b=>{if(!await confirmBox('Delete this session?','The recording and your notes for it will be removed.','Delete',true))return;const id=b.dataset.id;S.speak=S.speak.filter(x=>x.id!==id);S.deleted[id]=now();save();await recDel(id);render();toast('Session deleted')},
+ wipe:async()=>{closeDlg();if(!await confirmBox('Erase everything?','All habits, journal entries, counters, tasks, focus history and voice recordings on this device will be deleted. Export a backup first if you might want them.','Erase all',true))return;
+  snap();const th=S.theme;S=blank();S.theme=th;save();saveNow();recWipe();render();toast('All data erased','Undo',undo)}
 };
 
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=A[b.dataset.a];if(f){e.preventDefault();f(b,e)}});
@@ -902,15 +1488,18 @@ document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
  else if(f.id==='lockForm'){const v=$('#lockIn').value;if(v)unlock(v)}
  else if(f.id==='dlgForm'&&onSubmit)onSubmit(new FormData(f),f)});
 let jTimer;
-document.addEventListener('input',e=>{const t=e.target;
- if(t.id==='jText'){updCount();clearTimeout(jTimer);const k=curJ,v=t.value;jTimer=setTimeout(()=>setEntry(k,{text:v}),300)}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='jText'||t.id==='jGrat'||(t.classList&&t.classList.contains('qaT')))jDirty=true;
+ if(t.id==='jText'){updCount();clearTimeout(jTimer);jTimer=setTimeout(flushJournal,300)}
+ else if(t.classList&&t.classList.contains('qaT')){growQ(t);updCount();clearTimeout(jTimer);jTimer=setTimeout(flushJournal,300)}
+ else if(t.id==='spNote'){SP.note=t.value}
  else if(t.id==='jSearch'){jLimit=60;renderJList()}
+ else if(t.id==='jGrat'){clearTimeout(jTimer);jTimer=setTimeout(flushJournal,300)}
  else if(t.id==='tLabel'){T.label=t.value;saveT()}
  else if(t.id==='slipAt'&&slipCtr)slipLen(slipCtr)});
 document.addEventListener('change',e=>{const t=e.target;
  if(t.id==='tPick'&&t.value){setTaskDay(t.value)}
- else if(t.id==='jDate'&&t.value){curJ=t.value>key()?key():t.value;render()}
- else if(t.id==='jText'){clearTimeout(jTimer);setEntry(curJ,{text:t.value});renderJList()}
+ else if(t.id==='jDate'&&t.value){flushJournal();curJ=t.value>key()?key():t.value;render()}
+ else if(t.id==='jText'||t.id==='jGrat'||(t.classList&&t.classList.contains('qaT'))){jDirty=true;flushJournal()}
  else if(t.dataset.f){const k=t.dataset.f;if(t.type==='checkbox')S.focus[k]=t.checked;else{const lim=LIM[k];S.focus[k]=clamp(Math.round(+t.value)||lim[0],...lim);t.value=S.focus[k]}
   if(!T.running&&!T.total)T.left=dur(T.mode);saveT();save();updTimer();const lr=$('#lenRow');if(lr)lr.outerHTML=lenRow()}
  else if(t.name==='theme'){S.theme=t.value;save();applyTheme()}
@@ -919,6 +1508,8 @@ document.addEventListener('change',e=>{const t=e.target;
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.id){d.open?openDetails.add(d.dataset.id):openDetails.delete(d.dataset.id)}},true);
 document.addEventListener('keydown',e=>{if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&!locked&&cur==='today'&&!dlg.open&&!e.target.closest('input,textarea,select')&&!e.altKey&&!e.ctrlKey&&!e.metaKey){
   e.preventDefault();setTaskDay(key(addDays(fromKey(tDay),e.key==='ArrowRight'?1:-1)));return}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('jfull')){document.body.classList.remove('jfull');autoGrow()}});
+document.addEventListener('click',e=>{const l=e.target.closest('.jdate');if(l&&e.target.id!=='jDate'){try{$('#jDate').showPicker()}catch(_){}}});
 document.addEventListener('keydown',e=>{if(e.key===' '&&!locked&&cur==='focus'&&!e.target.closest('input,textarea,button,select,dialog')){e.preventDefault();T.running?tPause():tStart()}});
 /* swipe left/right on the Tasks card to change day */
 let sw=null;
@@ -952,8 +1543,10 @@ setInterval(tick,500);
  d.addEventListener('contextmenu',e=>e.preventDefault());
  $('#parkIn').addEventListener('focus',()=>clearTimeout(dpUiT));
  document.addEventListener('fullscreenchange',()=>{})}
-function flushJournal(){const ta=$('#jText');if(!ta||locked)return;clearTimeout(jTimer);if(ta.value!==((S.journal[curJ]||{}).text||''))setEntry(curJ,{text:ta.value})}
+let jDirty=false;
+function flushJournal(){const ta=$('#jText');if(!ta||locked||!jDirty)return;clearTimeout(jTimer);jDirty=false;const k=ta.dataset.k||curJ,e=S.journal[k]||{},g=$('#jGrat'),gv=g?(g.value.trim()?g.value:''):(e.grat||''),qa=readQA();if(ta.value!==(e.text||'')||gv!==(e.grat||'')||JSON.stringify(qa)!==JSON.stringify(e.qa||[]))setEntry(k,{text:ta.value,grat:gv,qa})}
 document.addEventListener('visibilitychange',()=>{
+ if(document.visibilityState==='hidden'&&!locked){if(SP.phase==='rec')spStop();else if(SP.phase==='prep'){spCancel();renderSpeak()}}
  if(document.visibilityState==='hidden'){flushJournal();saveNow();hiddenAt=now();if(LK&&lockDelay===0)lockApp()}
  else{if(hiddenAt&&T.running&&T.mode==='work'&&now()-hiddenAt>3000&&now()<T.endAt){T.pickups=(T.pickups||0)+1;saveT()}
   if(LK&&!locked&&hiddenAt&&now()-hiddenAt>=lockDelay*6e4){lockApp();return}hiddenAt=0;tick();if(T.running&&!locked)wake(true)}});
@@ -966,14 +1559,14 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',applyThem
 
 /* ---------- boot ---------- */
 document.addEventListener('pointerdown',unlockAudio,{once:true});
-$('#nav').innerHTML=`<div class="brand"><img src="icon-192.png" alt="Keel"></div>`+Object.keys(VIEWS).map(v=>`<button data-a="go" data-v="${v}"><span class="ic">${I[v]}</span>${VIEWS[v].n}</button>`).join('');
+$('#nav').innerHTML=`<div class="brand"><img src="icon-192.png" alt="Keel"></div>`+Object.keys(VIEWS).filter(v=>!VIEWS[v].hide).map(v=>`<button data-a="go" data-v="${v}"><span class="ic">${I[v]}</span>${VIEWS[v].n}</button>`).join('');
 $('#gear').innerHTML=I.gear;$('#lockTop').innerHTML=I.lock;
 applyTheme();
 if(locked)showLock();else if(T.running&&now()>=T.endAt)tComplete();
 go(cur);
 if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
  navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')r.update().catch(()=>{})})}).catch(()=>{});
- const doReload=()=>{if(reloaded)return;const a=document.activeElement;if(a&&a.matches('input,textarea')&&a.value){document.addEventListener('visibilitychange',doReload,{once:true});return}reloaded=true;location.reload()};
+ const doReload=()=>{if(reloaded)return;const a=document.activeElement;if((a&&a.matches('input,textarea')&&a.value)||SP.phase!=='idle'){document.addEventListener('visibilitychange',doReload,{once:true});return}reloaded=true;location.reload()};
  let firstClaim=!hadSW;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(firstClaim){firstClaim=false;return}doReload()})}
 }
 </script>
